@@ -62,6 +62,7 @@ test('Bolão - Rodadas: Formatação e ordenação numérica natural', () => {
   assert.equal(formatRoundName('Regular Season - 28'), 'Rodada 28');
   assert.equal(formatRoundName('Regular Season - 1'), 'Rodada 1');
   assert.equal(formatRoundName('Round 14'), 'Rodada 14');
+  assert.equal(formatRoundName('Round of 16'), 'Oitavas de Final');
   assert.equal(formatRoundName('Quarter-finals'), 'Quartas de Final');
   assert.equal(formatRoundName('Semi-finals'), 'Semifinal');
   assert.equal(formatRoundName('Final'), 'Grande Final');

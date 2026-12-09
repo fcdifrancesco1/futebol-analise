@@ -444,6 +444,17 @@ test('day spotlight prioritizes favorite teams, prominent competitions and compl
   assert.ok(vm.runInContext("isSpotlightFinal('Final') && !isSpotlightFinal('Semi-finals') && !isSpotlightFinal('Quarter-finals')", context));
 });
 
+test('Copa Intercontinental da FIFA (1168) is registered as a cup and listed under a country group', () => {
+  const ctx = vm.createContext({});
+  const core = fs.readFileSync('public/js/core.js', 'utf8');
+  // só as tabelas de competições: o resto do core.js precisa do navegador
+  vm.runInContext(core.slice(core.indexOf('const COUNTRIES'), core.indexOf('const NATIONAL_TEAM_LEAGUE_IDS')) + '; this.L = LEAGUES; this.C = COUNTRIES;', ctx);
+  const league = ctx.L.find(l => l.id === 1168);
+  assert.equal(league.name, 'Copa Intercontinental da FIFA');
+  assert.equal(league.isCup, true);
+  assert.ok(ctx.C.some(c => c.leagues.includes(1168)));
+});
+
 test('live goal highlight fires only when the score rises between refreshes', () => {
   const context = vm.createContext({ formatTeamName: n => n, escapeHtml: s => s });
   vm.runInContext(fs.readFileSync('public/js/matches.js', 'utf8'), context);

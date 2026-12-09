@@ -17,7 +17,8 @@ const COUNTRIES = [
   { id: "arabia-saudita", name: "Arábia Saudita", flagImg: "/flags/sa.png", leagues: [307, 504] },
   { id: "uefa", name: "UEFA (Europa)", flagImg: "/flags/eu.png", leagues: [2, 3, 848] },
   { id: "conmebol", name: "América do Sul", flagImg: "/flags/conmebol.png", leagues: [13, 11] },
-  { id: "selecoes", name: "Seleções (Mundo & FIFA)", flagImg: "/flags/fifa.png", leagues: [10, 1, 14, 9, 4, 5] }
+  { id: "selecoes", name: "Seleções (Mundo & FIFA)", flagImg: "/flags/fifa.png", leagues: [10, 1, 14, 9, 4, 5] },
+  { id: "fifa-clubes", name: "Clubes (FIFA)", flagImg: "/flags/fifa.png", leagues: [1168] }
 ];
 
 const LEAGUES = [
@@ -40,6 +41,7 @@ const LEAGUES = [
   { id: 848, name: "Conference League", country: "UEFA", calendarYear: false, isCup: true },
   { id: 13, name: "Copa Libertadores", country: "América do Sul", calendarYear: true, isCup: true },
   { id: 11, name: "Copa Sul-Americana", country: "América do Sul", calendarYear: true, isCup: true },
+  { id: 1168, name: "Copa Intercontinental da FIFA", country: "Mundo", calendarYear: true, isCup: true },
 
   // Competições e Amistosos de Seleções (Masculino)
   { id: 10, name: "Amistosos Internacionais", country: "Mundo", calendarYear: true, isCup: true },

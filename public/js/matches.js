@@ -25,7 +25,7 @@ function formatDateDisplayBR(dateStr) {
 }
 
 // ponytail: peso de relevância para seleção inteligente do jogo destaque
-const SPOTLIGHT_TIER_1_LEAGUES = new Set([2, 1, 13, 71, 39, 140, 4, 9, 14]);
+const SPOTLIGHT_TIER_1_LEAGUES = new Set([2, 1, 13, 71, 39, 140, 4, 9, 14, 1168]);
 const SPOTLIGHT_TIER_2_LEAGUES = new Set([135, 78, 61, 73, 3, 5, 10]);
 // Torcedor brasileiro: depois do time favorito, competições nacionais e decisões vêm antes do status
 const SPOTLIGHT_BRAZIL_LEAGUES = new Set([71, 72, 73, 13, 11]);
@@ -112,7 +112,7 @@ function renderDaySpotlight(fixtures) {
   const statusText = status.isLive ? `● ${status.label} AO VIVO` : status.isFinished ? 'Encerrado' : status.isPostponed ? status.label : `${kickoff} · A começar`;
   return `
     <article class="day-spotlight match-hero" style="${matchColorVars(featured.teams.home.id, featured.teams.away.id)}" aria-label="Partida em destaque">
-      <div class="day-spotlight-head"><span>${escapeHtml(featured.league?.name || 'Partida')} · ${escapeHtml(formatRoundName(featured.league?.round || ''))}</span><span class="day-spotlight-status ${status.isLive ? 'is-live' : ''}">${escapeHtml(statusText)}</span></div>
+      <div class="day-spotlight-head"><span>${escapeHtml((typeof LEAGUES !== 'undefined' && LEAGUES.find(l => l.id === featured.league?.id)?.name) || featured.league?.name || 'Partida')} · ${escapeHtml(formatRoundName(featured.league?.round || ''))}</span><span class="day-spotlight-status ${status.isLive ? 'is-live' : ''}">${escapeHtml(statusText)}</span></div>
       <a class="day-spotlight-main" href="#/jogo/${featured.fixture.id}">
         <div class="day-spotlight-team">${featured.teams.home.logo ? `<img src="${sanitizeUrl(featured.teams.home.logo)}" alt="" loading="lazy">` : ''}<strong>${escapeHtml(formatTeamName(featured.teams.home.name))}</strong></div>
         <div class="day-spotlight-score"><strong>${escapeHtml(score)}</strong><small>${hasScore ? escapeHtml(status.label) : kickoff}</small></div>

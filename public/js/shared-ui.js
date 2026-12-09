@@ -267,7 +267,7 @@ function formatRoundName(r) {
   const isLeg1 = /[-_ ]1$|\b1st leg\b|\bida\b/i.test(s);
   const isLeg2 = /[-_ ]2$|\b2nd leg\b|\bvolta\b/i.test(s);
   const legSuffix = isLeg1 ? " — Jogo de Ida" : isLeg2 ? " — Jogo de Volta" : "";
-  const cleanPhase = s.replace(/[-_ ]\d+$/, "").replace(/\s*-\s*(1st|2nd)\s*Leg/i, "").trim();
+  const cleanPhase = s.replace(/(?<!\bof)[-_ ]\d+$/i, "").replace(/\s*-\s*(1st|2nd)\s*Leg/i, "").trim();
 
   // 3. Fases de mata-mata em ordem estrita de prioridade (evita que 1st Round vire Final)
   if (/Round of 64|1st Qualifying|1ª Fase|1st Round/i.test(cleanPhase)) return "1ª Fase" + legSuffix;
