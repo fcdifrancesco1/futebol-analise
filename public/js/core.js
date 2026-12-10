@@ -152,9 +152,21 @@ function updateCompareBadge() {
 }
 
 function markUpdated(fromCache = false) {
+  const timeStr = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   if (!quotaHint) quotaHint = document.getElementById("quota-hint");
   if (quotaHint) {
-    quotaHint.textContent = (fromCache ? "Cache " : "Atualizado ") + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    quotaHint.classList.remove("is-error");
+    quotaHint.textContent = (fromCache ? "Cache " : "Atualizado ") + timeStr;
+  }
+  const syncEl = document.getElementById("day-sync-stamp");
+  if (syncEl) syncEl.textContent = "Atualizado " + timeStr;
+}
+
+function markConnectionError(label = "API indisponível") {
+  if (!quotaHint) quotaHint = document.getElementById("quota-hint");
+  if (quotaHint) {
+    quotaHint.classList.add("is-error");
+    quotaHint.textContent = label;
   }
 }
 

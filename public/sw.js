@@ -1,5 +1,5 @@
 // Same-origin application shell only; API, user data and remote images never enter this cache.
-const CACHE_NAME = "futstats-cache-v150";
+const CACHE_NAME = "futstats-cache-v151";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
@@ -29,7 +29,6 @@ const ASSETS_TO_CACHE = [
   "/js/accessibility.js",
   "/js/bolao.js",
   "/manifest.json",
-  "/fundo.jpeg",
   "/icon-192.png",
   "/icon-512.png",
   "/badge-96.png"

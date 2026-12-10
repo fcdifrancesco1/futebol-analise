@@ -349,11 +349,15 @@ function skeletonCards(count = 2) {
 }
 
 function errorBox(msg) {
+  if (typeof markConnectionError === "function") markConnectionError("API indisponível");
   return `
     <div class="card" style="text-align:center;padding:40px 20px;">
       <h3 style="color:var(--terracotta);margin-top:0;">Falha ao carregar dados</h3>
       <p style="color:var(--chalk-dim);">${escapeHtml(msg)}</p>
-      <button class="btn ghost small" data-action="reload">Tentar novamente</button>
+      <div class="error-recovery-actions">
+        <button class="btn small" type="button" data-action="retry-route">Tentar novamente</button>
+        <a class="btn ghost small" href="#/ligas">Explorar Ligas &amp; Copas</a>
+      </div>
     </div>`;
 }
 
@@ -567,12 +571,12 @@ function showOnboardingModal(isChange = false) {
             <p style="margin:2px 0 0;font-size:0.8rem;color:var(--chalk-dim);">${isChange ? 'Escolha o novo clube para acompanhar notícias e receber alertas.' : 'Escolha seu time para receber notícias e alertas em tempo real.'}</p>
           </div>
         </div>
-        <button id="btn-close-onboarding" style="background:none;border:none;color:var(--chalk);font-size:1.2rem;cursor:pointer;">✕</button>
+        <button id="btn-close-onboarding" type="button" aria-label="Fechar">✕</button>
       </div>
 
       <!-- Barra de busca com auto-complete -->
       <div style="margin-top:14px;position:relative;">
-        <div style="display:flex;align-items:center;background:rgba(255,255,255,0.06);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 12px;">
+        <div style="display:flex;align-items:center;background:#0b0e14;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 12px;">
           <span style="color:var(--chalk-dim);margin-right:8px;display:inline-flex;">${icon("search", 16)}</span>
           <input type="text" id="input-onboarding-search" placeholder="Busque qualquer clube (ex: Corinthians, Chelsea, Grêmio...)" autocomplete="off" style="width:100%;background:transparent;border:none;color:var(--chalk);padding:10px 0;font-family:var(--font-body);font-size:0.88rem;outline:none;">
         </div>
@@ -581,13 +585,13 @@ function showOnboardingModal(isChange = false) {
 
       <!-- Atalhos Populares -->
       <div id="onboarding-popular-section" style="margin-top:18px;">
-        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);font-weight:700;display:block;margin-bottom:8px;">SUGESTÕES POPULARES:</span>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(130px, 1fr));gap:8px;">
+        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--signal);font-weight:700;display:block;margin-bottom:8px;">SUGESTÕES POPULARES:</span>
+        <div class="onboarding-chips-grid">
           ${POPULAR_CHOICES.map(c => `
-            <div class="onboarding-team-chip" data-id="${c.id}" data-name="${escapeHtml(c.name)}" data-logo="${c.logo}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;transition:all 0.15s ease;">
-              <img src="${c.logo}" alt="" style="width:24px;height:24px;object-fit:contain;" data-image-fallback="hide">
-              <span style="font-size:0.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</span>
-            </div>
+            <button type="button" class="onboarding-team-chip" data-id="${c.id}" data-name="${escapeHtml(c.name)}" data-logo="${c.logo}">
+              <img src="${c.logo}" alt="" style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" data-image-fallback="hide">
+              <span>${escapeHtml(c.name)}</span>
+            </button>
           `).join("")}
         </div>
       </div>
@@ -612,8 +616,10 @@ function showOnboardingModal(isChange = false) {
     }
     backdropEl.remove();
     toast(`${team.name} definido como seu time do coração!`, false);
-    if (!location.hash || location.hash === "#/") {
-      renderHome();
+    if (!location.hash || location.hash === "#/" || location.hash.startsWith("#/jogos-do-dia")) {
+      if (typeof renderMatchesOfDay === "function") renderMatchesOfDay();
+    } else if (location.hash === "#/meu-time" || location.hash === "#/seu-time") {
+      if (typeof renderMyTeam === "function") renderMyTeam();
     }
   }
 
@@ -678,7 +684,7 @@ function showOnboardingModal(isChange = false) {
                   <div style="font-size:0.7rem;color:var(--gold);">${escapeHtml(t.country || "")}</div>
                 </div>
               </div>
-              <span style="font-size:0.75rem;color:var(--cyan);font-weight:700;">Escolher</span>
+              <span style="font-size:0.75rem;color:var(--signal);font-weight:700;">Escolher</span>
             </div>
           `;
         }).join("");
@@ -743,6 +749,96 @@ async function loadTeamNews(teamName, containerId) {
   } catch (err) {
     container.innerHTML = `<div style="padding:16px;text-align:center;color:var(--chalk-dim);font-size:0.85rem;">Não foi possível carregar as notícias agora.</div>`;
   }
+}
+
+// ============================================================
+// Busca Global (Ligas locais sem gastar cota + Clubes sob demanda)
+// ============================================================
+function openGlobalSearchModal() {
+  const modal = document.getElementById("global-search-backdrop");
+  const input = document.getElementById("global-search-input");
+  const results = document.getElementById("global-search-results");
+  const closeBtn = document.getElementById("btn-close-global-search");
+  if (!modal || !input || !results) return;
+
+  const close = () => {
+    modal.hidden = true;
+    modal.style.display = "none";
+  };
+
+  const renderLocal = (query) => {
+    const q = String(query || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const matchedLeagues = (typeof LEAGUES !== "undefined" ? LEAGUES : []).filter(l => {
+      if (!q) return [71, 72, 73, 13, 2, 39, 140, 135].includes(l.id);
+      const hay = `${l.name} ${l.country || ""}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return hay.includes(q);
+    }).slice(0, 8);
+
+    const leaguesHtml = matchedLeagues.length
+      ? `<div class="global-search-group-label">${q ? "Competições encontradas" : "Competições em destaque"}</div>` +
+        matchedLeagues.map(l => {
+          const season = typeof defaultSeasonFor === "function" ? defaultSeasonFor(l) : new Date().getFullYear();
+          return `<a class="global-search-item" href="#/liga/${l.id}/${season}" data-close-search="1"><span>${escapeHtml(l.name)}</span><small>${escapeHtml(l.country || "")}</small></a>`;
+        }).join("")
+      : "";
+
+    const clubPrompt = q.length >= 3
+      ? `<div class="global-search-group-label">Clubes</div><button type="button" class="global-search-item" id="btn-search-clubs-api"><span>Buscar clubes com "${escapeHtml(query.trim())}"</span><small>API</small></button>`
+      : `<div class="global-search-group-label">Atalhos</div>
+         <a class="global-search-item" href="#/jogos-do-dia" data-close-search="1"><span>Jogos do Dia</span><small>Hoje</small></a>
+         <a class="global-search-item" href="#/aovivo" data-close-search="1"><span>Jogos Ao Vivo</span><small>Tempo real</small></a>
+         <a class="global-search-item" href="#/meu-time" data-close-search="1"><span>Seu Time Favorito</span><small>Clube</small></a>`;
+
+    results.innerHTML = leaguesHtml + clubPrompt;
+
+    results.querySelectorAll("[data-close-search]").forEach(el => el.addEventListener("click", close));
+    results.querySelector("#btn-search-clubs-api")?.addEventListener("click", async () => {
+      const btn = results.querySelector("#btn-search-clubs-api");
+      if (btn) btn.textContent = "Buscando clubes...";
+      try {
+        const resp = await apiGet("teams", { search: query.trim() }, 60);
+        if (!resp || !resp.length) {
+          if (btn) btn.textContent = `Nenhum clube encontrado para "${query.trim()}".`;
+          return;
+        }
+        const clubItems = resp.slice(0, 8).map(item => {
+          const t = item.team;
+          return `<button type="button" class="global-search-item" data-pick-club-id="${t.id}" data-pick-club-name="${escapeHtml(t.name)}" data-pick-club-logo="${sanitizeUrl(t.logo)}">
+            <span style="display:inline-flex;align-items:center;gap:8px;"><img src="${sanitizeUrl(t.logo)}" alt="" width="20" height="20" style="object-fit:contain;" data-image-fallback="hide">${escapeHtml(formatTeamName(t.name))}</span>
+            <small>${escapeHtml(t.country || "Definir como Seu Time")}</small>
+          </button>`;
+        }).join("");
+        results.innerHTML = leaguesHtml + `<div class="global-search-group-label">Clubes encontrados (clique para abrir em Seu Time)</div>` + clubItems;
+        results.querySelectorAll("[data-close-search]").forEach(el => el.addEventListener("click", close));
+        results.querySelectorAll("[data-pick-club-id]").forEach(item => {
+          item.addEventListener("click", () => {
+            UserPrefs.setFavoriteTeam({
+              id: Number(item.dataset.pickClubId),
+              name: item.dataset.pickClubName,
+              logo: item.dataset.pickClubLogo
+            });
+            close();
+            location.hash = "#/meu-time";
+          });
+        });
+      } catch {
+        if (btn) btn.textContent = "Erro ao buscar clubes agora.";
+      }
+    });
+  };
+
+  if (!modal.dataset.bound) {
+    modal.dataset.bound = "1";
+    closeBtn?.addEventListener("click", close);
+    modal.addEventListener("click", e => { if (e.target === modal) close(); });
+    input.addEventListener("input", () => renderLocal(input.value));
+  }
+
+  modal.hidden = false;
+  modal.style.display = "flex";
+  input.value = "";
+  renderLocal("");
+  setTimeout(() => input.focus(), 0);
 }
 
 // ============================================================

@@ -733,7 +733,7 @@ async function renderPlayer(playerId, teamId, leagueId, season) {
 
       return `
         ${breadcrumbs([
-          { label: "Ligas", href: "#/" },
+          { label: "Ligas", href: "#/ligas" },
           { label: club.team?.name || "Clube", href: `#/time/${club.team?.id || teamId}/${leagueId || 71}/${season || 2026}` },
           { label: p.name, href: "" }
         ])}

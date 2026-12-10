@@ -219,7 +219,7 @@ async function renderFixture(fixtureId, isSilentRefresh = false) {
     const isFavFixture = state.favoriteFixtures.some(f => f.id === fixtureId);
 
     content.innerHTML = `
-      ${breadcrumbs([{ label: "Ligas", href: "#/" }, { label: fx.league.name, href: `#/liga/${fx.league.id}/${fx.league.season}` }, { label: "Partida", href: "" }])}
+      ${breadcrumbs([{ label: "Ligas", href: "#/ligas" }, { label: fx.league.name, href: `#/liga/${fx.league.id}/${fx.league.season}` }, { label: "Partida", href: "" }])}
       
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
         <p class="page-eyebrow" style="margin:0;">${escapeHtml(fx.league.name)} · ${formatRoundName(fx.league.round)} · ${date} · ${time}${fx.fixture.venue?.name ? " · " + escapeHtml(fx.fixture.venue.name) : ""}</p>
@@ -627,24 +627,17 @@ function openPlayerMatchModal(playerId, teamId, leagueId, season, pData, pObj, t
               <span>${ratingStr}</span>
             </div>
           ` : ''}
-          <button id="btn-close-player-match-modal" style="background:none;border:none;color:var(--chalk);font-size:1.3rem;cursor:pointer;padding:4px;">✕</button>
+          <button id="btn-close-player-match-modal" type="button" aria-label="Fechar detalhes do jogador">✕</button>
         </div>
       </div>
 
-      <p class="data-disclaimer">Notas calculadas pelo FutStats são heurísticas não calibradas. Quando não há minutos suficientes, a nota disponível vem do provedor.</p>
-      <!-- Mapa de Calor -->
-      <div style="margin-bottom:14px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:6px;">
-            SIMULAÇÃO DE MAPA DE CALOR
-          </span>
-          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--cyan);">Ataque ➔</span>
+      <details class="glossary-details" style="margin-bottom:14px;">
+        <summary><span>? Como a nota FutStats é calculada</span><span>Ver ▾</span></summary>
+        <div class="glossary-grid">
+          <div><strong>Base 6,0</strong> Nota heurística não calibrada a partir de estatísticas oficiais do jogo.</div>
+          <div><strong>Componentes</strong> Combina lances decisivos, volume/duelos, impacto de passe e resultado coletivo.</div>
         </div>
-        <div class="heatmap-canvas-container">
-          <p class="data-disclaimer">Simulação ilustrativa por posição e estatísticas; não representa coordenadas reais de movimentação.</p>
-          <canvas aria-label="Simulação ilustrativa do posicionamento; sem rastreamento real" id="player-match-heatmap-canvas" class="heatmap-canvas" width="480" height="220"></canvas>
-        </div>
-      </div>
+      </details>
 
       <!-- Decomposição da Nota Tática -->
       ${detalhe && detalhe.motivo !== 'minutos_insuficientes' ? `
@@ -735,12 +728,6 @@ function openPlayerMatchModal(playerId, teamId, leagueId, season, pData, pObj, t
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) backdrop.remove();
   });
-
-  // Renderizar o Canvas do Mapa de Calor
-  const canvas = document.getElementById("player-match-heatmap-canvas");
-  if (canvas) {
-    drawPlayerHeatmap(canvas, position, st, p);
-  }
 }
 
 function drawPlayerHeatmap(canvas, position, st, p) {

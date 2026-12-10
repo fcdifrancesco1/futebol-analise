@@ -330,7 +330,59 @@ const NotificationManager = {
       if (prefHalftime) prefHalftime.checked = state.notificationPrefs.halftime !== false;
       if (prefFulltime) prefFulltime.checked = state.notificationPrefs.fulltime !== false;
       if (prefRedcards) prefRedcards.checked = state.notificationPrefs.redcards !== false;
+      updateEventsAvailability();
     };
+
+    const updateEventsAvailability = () => {
+      const enabled = masterToggle ? masterToggle.checked : true;
+      const wrap = document.getElementById("notif-events-wrap");
+      const hint = document.getElementById("notif-events-hint");
+      if (wrap) wrap.classList.toggle("is-disabled", !enabled);
+      if (hint) hint.hidden = enabled;
+    };
+
+    const flashSavedStatus = (text = "Salvo") => {
+      const statusEl = document.getElementById("notif-save-status");
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      clearTimeout(flashSavedStatus._t);
+      flashSavedStatus._t = setTimeout(() => { statusEl.textContent = ""; }, 2000);
+    };
+
+    // Abas internas da Central de Notificações (F20)
+    modal?.querySelectorAll("[data-notif-tab]").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.notifTab;
+        modal.querySelectorAll("[data-notif-tab]").forEach(b => {
+          const active = b.dataset.notifTab === target;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        modal.querySelectorAll("[data-notif-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.notifPanel !== target;
+        });
+      });
+    });
+
+    // Auto-save consistente nas checkboxes de eventos (F21)
+    ["pref-goals", "pref-lineups", "pref-kickoff", "pref-halftime", "pref-fulltime", "pref-redcards"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", async () => {
+        state.notificationPrefs = {
+          goals: document.getElementById("pref-goals")?.checked ?? true,
+          lineups: document.getElementById("pref-lineups")?.checked ?? true,
+          kickoff: document.getElementById("pref-kickoff")?.checked ?? true,
+          halftime: document.getElementById("pref-halftime")?.checked ?? true,
+          fulltime: document.getElementById("pref-fulltime")?.checked ?? true,
+          redcards: document.getElementById("pref-redcards")?.checked ?? true,
+        };
+        try {
+          await this.syncPreferences();
+          flashSavedStatus("Salvo");
+        } catch (err) {
+          toast("Erro ao salvar preferência: " + (err.message || err));
+        }
+      });
+    });
 
     const closeModal = () => {
       if (!modal) return;
@@ -359,9 +411,11 @@ const NotificationManager = {
           await this.unsubscribe();
         }
         await this.updateBellUI();
+        updateEventsAvailability();
         } catch (err) {
           toast("Não foi possível alterar alertas: " + err.message);
           await this.updateBellUI();
+          updateEventsAvailability();
         }
       });
     }

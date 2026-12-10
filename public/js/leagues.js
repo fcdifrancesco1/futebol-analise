@@ -300,7 +300,7 @@ function leagueHeader(league, leagueId, season, activeTab) {
       <img class="league-head-logo" src="https://media.api-sports.io/football/leagues/${leagueId}.png" alt="" data-image-fallback="hide">
       <div class="league-head-text">
         <nav class="breadcrumbs league-head-crumbs" aria-label="Rastro de navegação">
-          <a href="#/">Ligas</a><span class="breadcrumbs-sep">/</span><span>${escapeHtml(league.country || "")}</span>
+          <a href="#/ligas">Ligas</a><span class="breadcrumbs-sep">/</span><span>${escapeHtml(league.country || "")}</span>
         </nav>
         <h1 class="page-title">${escapeHtml(league.name)}</h1>
       </div>
@@ -747,7 +747,19 @@ function renderStandingsTable(table, leagueId, season, groupLabel, filter = "all
         <tbody>${rows}</tbody>
       </table>
     </div>
-    ${filter === "all" && zones && typeof renderLeagueZoneLegend === "function" ? renderLeagueZoneLegend(zones) : ""}`;
+    ${filter === "all" && zones && typeof renderLeagueZoneLegend === "function" ? renderLeagueZoneLegend(zones) : ""}
+    <div class="glossary-bar">
+      <details class="glossary-details">
+        <summary><span>? Legenda das colunas e métricas</span><span>Abrir ▾</span></summary>
+        <div class="glossary-grid">
+          <div><strong>J / V / E / D</strong> Jogos, Vitórias, Empates e Derrotas</div>
+          <div><strong>GP / GC / SG</strong> Gols Pró, Gols Contra e Saldo de Gols</div>
+          <div><strong>Pts / %</strong> Pontos e Aproveitamento dos pontos disputados</div>
+          <div><strong>Dist.</strong> Pontos até a zona de classificação (G) ou para sair do rebaixamento (Z)</div>
+          <div><strong>Últ. 5</strong> Sequência dos 5 jogos mais recentes na liga</div>
+        </div>
+      </details>
+    </div>`;
 }
 
 // ============================================================

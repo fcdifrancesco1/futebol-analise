@@ -382,24 +382,22 @@
 .onboarding-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(7, 17, 30, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(8, 10, 14, 0.86);
   z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  animation: fadeIn 0.25s ease;
+  animation: fadeIn 0.2s ease;
 }
 .onboarding-card {
-  background: linear-gradient(135deg, #0B192C, #07111E);
-  border: 1px solid var(--gold);
+  background: #10141b;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  max-width: 520px;
+  max-width: 540px;
   width: 100%;
-  padding: 28px 24px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 184, 0, 0.15);
+  padding: 24px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -824,30 +822,20 @@
    Card Onde Assistir ao Vivo (Guia de Transmissão Oficial)
    ============================================================ */
 .match-broadcast-card {
-  background: rgba(13, 31, 53, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 229, 255, 0.25);
-  border-radius: 16px;
+  background: var(--pitch-card);
+  border: 1px solid var(--pitch-border);
+  border-radius: var(--radius);
   padding: 16px 20px;
   margin-bottom: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
 }
 
 .match-broadcast-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(0, 229, 255, 0.08), transparent);
-  pointer-events: none;
+  display: none;
 }
 
 .match-broadcast-header {
@@ -1936,9 +1924,9 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: rgba(6, 14, 24, 0.6);
-  border-left: 3px solid var(--gold);
-  border-radius: 4px;
+  background: var(--pitch-card-elevated);
+  border: 1px solid var(--pitch-border);
+  border-radius: 8px;
   margin: 14px 0 10px 0;
   font-family: var(--font-mono);
   font-size: 0.78rem;

@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1720">
+  <meta name="theme-color" content="#080a0e">
   <meta name="referrer" content="no-referrer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>FutStats — Estatísticas e Análises de Futebol</title>
-  
+
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" href="/icon-192.png?v=2">
   <link rel="apple-touch-icon" href="/icon-192.png?v=2">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=112">
-  <link rel="stylesheet" href="/css/features.css?v=105">
-  <link rel="stylesheet" href="/css/accessibility.css?v=105">
-  <link rel="stylesheet" href="/css/redesign.css?v=121">
-  <link rel="stylesheet" href="/css/courtside.css?v=23">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=120">
+  <link rel="stylesheet" href="/css/features.css?v=110">
+  <link rel="stylesheet" href="/css/accessibility.css?v=106">
+  <link rel="stylesheet" href="/css/redesign.css?v=125">
+  <link rel="stylesheet" href="/css/courtside.css?v=30">
 </head>
 <body>
   <div class="app-wrapper">
@@ -28,29 +28,36 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#/" aria-label="FutStats, jogos do dia">
-          <img src="/icon-192.png?v=2" alt="FutStats" class="brand-crest-img" width="36" height="36">
+          <img src="/icon-192.png?v=2" alt="FutStats" class="brand-crest-img" width="32" height="32">
           <span class="brand-name">Fut<span>Stats</span></span>
         </a>
 
         <nav class="desktop-nav" aria-label="Navegação Principal">
           <button class="tab active" data-nav="today">Jogos do Dia</button>
           <button class="tab" data-nav="live">Ao Vivo <span class="live-indicator" hidden></span></button>
-          <button class="tab" data-nav="home">Ligas & Copas</button>
-          <details class="desktop-more"><summary>Mais</summary><div class="more-links"><a href="#/meu-time">Seu Time</a></div></details>
+          <button class="tab" data-nav="home">Ligas &amp; Copas</button>
+          <button class="tab" data-nav="myteam">Seu Time</button>
         </nav>
 
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="topbar-actions">
+          <!-- Busca rápida (atalho /) -->
+          <button class="topbar-search-btn" id="btn-global-search" type="button" title="Buscar liga ou clube (atalho /)" aria-label="Buscar liga ou clube">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="topbar-search-label">Buscar</span>
+            <kbd class="topbar-kbd">/</kbd>
+          </button>
+
           <!-- Botão do Time Favorito -->
-          <button class="fav-team-header-btn" id="btn-fav-team-header" title="Seu Time Favorito">
+          <button class="fav-team-header-btn" id="btn-fav-team-header" type="button" title="Seu Time Favorito">
             <span class="fav-team-label"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Escolher time</span>
           </button>
 
           <!-- Botão do Sininho no Topo -->
-          <button class="btn-notification-bell" id="btn-open-notifications" title="Central de Notificações">
+          <button class="btn-notification-bell" id="btn-open-notifications" type="button" title="Central de Notificações" aria-label="Central de Notificações">
             <span class="bell-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
             <span class="bell-status-dot" id="bell-active-dot" hidden></span>
           </button>
-          <span class="quota-pill" id="quota-hint">Conectado</span>
+          <span class="quota-pill" id="quota-hint" aria-live="polite">Conectado</span>
         </div>
       </div>
     </header>
@@ -58,83 +65,108 @@
     <!-- Conteúdo Principal -->
     <main class="main-content" id="app"></main>
 
-    <!-- Menu Inferior Mobile -->
+    <!-- Menu Inferior Mobile (4 destinos diretos, sem menu Mais de 1 item) -->
     <nav class="mobile-bottom-nav" aria-label="Navegação principal no celular">
-      <button class="bottom-nav-item active" data-nav="today">
-        <span class="bottom-nav-icon"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <button class="bottom-nav-item active" data-nav="today" type="button">
+        <span class="bottom-nav-icon"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
         <span class="bottom-nav-label">Jogos</span>
       </button>
-      <button class="bottom-nav-item" data-nav="live">
-        <span class="bottom-nav-icon"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <button class="bottom-nav-item" data-nav="live" type="button">
+        <span class="bottom-nav-icon"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></span>
         <span class="bottom-nav-label">Ao Vivo</span>
       </button>
-      <button class="bottom-nav-item" data-nav="home">
-        <span class="bottom-nav-icon"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+      <button class="bottom-nav-item" data-nav="home" type="button">
+        <span class="bottom-nav-icon"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
         <span class="bottom-nav-label">Ligas</span>
       </button>
-      <details class="mobile-more"><summary><span class="bottom-nav-icon"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="bottom-nav-label">Mais</span></summary><div class="mobile-more-links"><a href="#/meu-time" aria-label="Abrir seu time">Seu Time</a></div></details>
+      <button class="bottom-nav-item" data-nav="myteam" type="button">
+        <span class="bottom-nav-icon"><svg class="ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <span class="bottom-nav-label">Seu Time</span>
+      </button>
     </nav>
   </div>
 
-  <!-- Janela Modal da Central de Notificações -->
+  <!-- Janela Modal da Central de Notificações (com divulgação progressiva e auto-save) -->
   <div class="modal-backdrop" id="notif-modal-backdrop" hidden>
     <div class="notif-modal-card">
       <div class="notif-modal-header">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="display:inline-flex;color:var(--gold);"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-          <h3 style="margin:0;font-size:1.1rem;font-weight:700;">Central de Notificações</h3>
+        <div class="notif-modal-title-group">
+          <span class="notif-modal-icon"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <h3>Central de Notificações</h3>
+          <span class="notif-save-status" id="notif-save-status" aria-live="polite"></span>
         </div>
-        <button class="btn-modal-close" id="btn-close-notifications">✕</button>
+        <button class="btn-modal-close" id="btn-close-notifications" type="button" aria-label="Fechar Central de Notificações">✕</button>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="notif-modal-body">
         <!-- Chave Master -->
         <div class="notif-toggle-row">
           <div>
-            <strong style="font-size:0.9rem;display:block;">Ativar Alertas Push</strong>
-            <span style="font-size:0.75rem;color:var(--chalk-dim);">Receber gols mesmo com o app fechado</span>
+            <strong class="notif-toggle-title">Ativar Alertas Push</strong>
+            <span class="notif-toggle-sub">Receber gols e eventos mesmo com o app fechado</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="toggle-notif-master">
+            <input type="checkbox" id="toggle-notif-master" aria-label="Ativar Alertas Push">
             <span class="slider round"></span>
           </label>
         </div>
 
-        <!-- Eventos Desejados -->
-        <div>
-          <label style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px;">Eventos Desejados</label>
-          <div class="notif-checkbox-grid">
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-goals" checked> Gols</label>
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-lineups" checked> Escalações confirmadas</label>
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-kickoff" checked> Início de jogo</label>
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-halftime" checked> Intervalo</label>
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-fulltime" checked> Fim de jogo</label>
-            <label class="notif-checkbox-item"><input type="checkbox" id="pref-redcards" checked> Cartões vermelhos</label>
+        <!-- Abas internas para reduzir carga cognitiva -->
+        <div class="notif-tabs" role="tablist" aria-label="Seções de notificações">
+          <button type="button" class="notif-tab-btn active" data-notif-tab="following" role="tab" aria-selected="true">Times &amp; Jogos</button>
+          <button type="button" class="notif-tab-btn" data-notif-tab="events" role="tab" aria-selected="false">Tipos de Alerta</button>
+        </div>
+
+        <!-- Painel 1: Times & Jogos -->
+        <div class="notif-tab-panel" data-notif-panel="following">
+          <div class="notif-section-block">
+            <label class="notif-section-label" for="notif-team-search">Times Favoritos</label>
+            <div class="notif-fav-search-wrap">
+              <input type="text" id="notif-team-search" placeholder="Buscar time para seguir (ex: Flamengo, Vasco, Real Madrid...)" autocomplete="off">
+              <div class="notif-team-results-box" id="notif-team-results" hidden></div>
+            </div>
+            <div class="notif-fav-pills-list" id="notif-fav-list"></div>
+          </div>
+
+          <div class="notif-section-block">
+            <span class="notif-section-label">Jogos Seguidos (Partidas Específicas)</span>
+            <div class="notif-fav-fixtures-wrap" id="notif-fav-fixtures-list"></div>
           </div>
         </div>
 
-        <!-- Jogos Seguidos -->
-        <div>
-          <label style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px;">Jogos Seguidos (Partidas Específicas)</label>
-          <div class="notif-fav-fixtures-wrap" id="notif-fav-fixtures-list"></div>
-        </div>
-
-        <!-- Times Favoritos -->
-        <div>
-          <label style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px;">Times Favoritos</label>
-          <div class="notif-fav-search-wrap">
-            <input type="text" id="notif-team-search" placeholder="Buscar time para seguir (ex: Flamengo, Vasco, Real Madrid...)" autocomplete="off">
-            <div class="notif-team-results-box" id="notif-team-results" hidden></div>
+        <!-- Painel 2: Eventos Desejados -->
+        <div class="notif-tab-panel" data-notif-panel="events" hidden>
+          <div class="notif-events-wrap" id="notif-events-wrap">
+            <p class="notif-events-hint" id="notif-events-hint" hidden>Ative os Alertas Push acima para receber notificações destes eventos.</p>
+            <div class="notif-checkbox-grid">
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-goals" checked> Gols</label>
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-lineups" checked> Escalações confirmadas</label>
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-kickoff" checked> Início de jogo</label>
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-halftime" checked> Intervalo</label>
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-fulltime" checked> Fim de jogo</label>
+              <label class="notif-checkbox-item"><input type="checkbox" id="pref-redcards" checked> Cartões vermelhos</label>
+            </div>
           </div>
-          <div class="notif-fav-pills-list" id="notif-fav-list"></div>
         </div>
 
         <!-- Botões de Ação & Teste -->
-        <div style="display:flex;gap:10px;margin-top:6px;">
-          <button class="btn ghost small" id="btn-test-notification" style="flex:1;">Testar alerta</button>
-          <button class="btn small" id="btn-save-notif" style="flex:1;">Salvar Ajustes</button>
+        <div class="notif-modal-footer">
+          <button class="btn ghost small" id="btn-test-notification" type="button">Testar alerta</button>
+          <button class="btn small" id="btn-save-notif" type="button">Concluir</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal de Busca Global (Ligas locais + Clubes sob demanda) -->
+  <div class="modal-backdrop" id="global-search-backdrop" hidden>
+    <div class="global-search-card">
+      <div class="global-search-head">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="global-search-input" placeholder="Buscar campeonato ou clube (ex: Brasileirão, Flamengo, Champions...)" autocomplete="off">
+        <button class="btn-modal-close" id="btn-close-global-search" type="button" aria-label="Fechar busca">✕</button>
+      </div>
+      <div class="global-search-body" id="global-search-results"></div>
     </div>
   </div>
 
@@ -142,23 +174,23 @@
 
   <script defer src="/js/cache.js?v=106"></script>
   <script defer src="/js/models.js?v=106"></script>
-  <script defer src="/js/core.js?v=107"></script>
-  <script defer src="/js/notifications.js?v=111"></script>
+  <script defer src="/js/core.js?v=108"></script>
+  <script defer src="/js/notifications.js?v=112"></script>
   <script defer src="/js/team-colors.js?v=6"></script>
   <script defer src="/js/goal-rules.js?v=1"></script>
-  <script defer src="/js/shared-ui.js?v=112"></script>
+  <script defer src="/js/shared-ui.js?v=113"></script>
   <script defer src="/js/favorite-team.js?v=112"></script>
-  <script defer src="/js/leagues.js?v=115"></script>
+  <script defer src="/js/leagues.js?v=116"></script>
   <script defer src="/js/league-insights.js?v=6"></script>
   <script defer src="/js/players.js?v=112"></script>
-  <script defer src="/js/teams.js?v=116"></script>
-  <script defer src="/js/matches.js?v=135"></script>
-  <script defer src="/js/fixture.js?v=117"></script>
+  <script defer src="/js/teams.js?v=117"></script>
+  <script defer src="/js/matches.js?v=136"></script>
+  <script defer src="/js/fixture.js?v=118"></script>
   <script defer src="/js/comparison.js?v=106"></script>
   <script defer src="/js/lineups.js?v=105"></script>
   <script defer src="/js/broadcast.js?v=105"></script>
-  <script defer src="/js/accessibility.js?v=105"></script>
+  <script defer src="/js/accessibility.js?v=106"></script>
   <script defer src="/js/bolao.js?v=105"></script>
-  <script defer src="/app.js?v=108"></script>
+  <script defer src="/app.js?v=109"></script>
 </body>
 </html>

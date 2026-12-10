@@ -26,7 +26,7 @@ function captureView() {
 
 function initAccessibility() {
   const actionSelector = '[data-action], .standings-table tbody tr[data-team-id], .onboarding-team-chip, .onboarding-search-item, .btn-open-match-player-modal, .squad-picker-item:not(.already-selected), .picker-result, .notif-team-res-item, .quick-tag';
-  const modalSelector = '#notif-modal-backdrop, #onboarding-modal-backdrop, #player-match-modal-backdrop, #squad-picker-backdrop';
+  const modalSelector = '#notif-modal-backdrop, #global-search-backdrop, #onboarding-modal-backdrop, #player-match-modal-backdrop, #squad-picker-backdrop';
   let activeModal = null, restoreFocus = null;
   const visible = element => element.isConnected && !element.hidden && getComputedStyle(element).display !== 'none';
   const focusables = modal => [...modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => !el.disabled && visible(el));
@@ -67,6 +67,10 @@ function initAccessibility() {
     const el=e.target.closest('[data-action]');
     if (!el) return;
     if (el.dataset.action === 'reload') location.reload();
+    if (el.dataset.action === 'retry-route') {
+      if (typeof router === 'function') router();
+      else location.reload();
+    }
     if (el.dataset.action === 'back') window.history.length > 1 ? history.back() : location.hash = '#/';
     if (el.dataset.action === 'country') {
       toggleCountryCard(el);
@@ -83,7 +87,7 @@ function initAccessibility() {
       e.preventDefault();
       const close = activeModal.querySelector('[id*="close"], #btn-onboarding-skip');
       if (close) close.click();
-      else if (activeModal.id === 'notif-modal-backdrop') { activeModal.hidden=true; activeModal.style.display='none'; }
+      else if (activeModal.id === 'notif-modal-backdrop' || activeModal.id === 'global-search-backdrop') { activeModal.hidden=true; activeModal.style.display='none'; }
       else activeModal.remove();
     } else if (activeModal && e.key === 'Tab') {
       const items=focusables(activeModal), first=items[0],last=items.at(-1);

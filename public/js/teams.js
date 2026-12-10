@@ -90,7 +90,7 @@ async function renderTeam(teamId, leagueId, season) {
     const isFav = state.favoriteTeams.some(fav => fav.id === teamId);
 
     content.innerHTML = `
-      ${breadcrumbs([{ label: "Ligas", href: "#/" }, { label: league?.name || "Liga", href: `#/liga/${leagueId}/${season}` }, { label: formatTeamName(t.name), href: "" }])}
+      ${breadcrumbs([{ label: "Ligas", href: "#/ligas" }, { label: league?.name || "Liga", href: `#/liga/${leagueId}/${season}` }, { label: formatTeamName(t.name), href: "" }])}
       
       <div class="team-header club-hero" style="${teamColorVars(teamId)};display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;border-radius:var(--radius-lg);flex-wrap:wrap;">
         <img src="${t.logo}" alt="" style="width:64px;height:64px;object-fit:contain;">
@@ -375,7 +375,7 @@ async function renderSquad(teamId, leagueId, season) {
     };
 
     content.innerHTML = `
-      ${breadcrumbs([{ label: "Ligas", href: "#/" }, { label: squad.team.name, href: `#/time/${teamId}/${leagueId}/${season}` }, { label: "Elenco", href: "" }])}
+      ${breadcrumbs([{ label: "Ligas", href: "#/ligas" }, { label: squad.team.name, href: `#/time/${teamId}/${leagueId}/${season}` }, { label: "Elenco", href: "" }])}
       <div class="team-header club-hero" style="${colors};display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;border-radius:var(--radius-lg);">
         <img src="${squad.team.logo}" alt="" style="width:54px;height:54px;object-fit:contain;">
         <div>
@@ -431,7 +431,7 @@ async function renderInjuries(teamId, leagueId, season) {
   try {
     const injuries = await apiGet("injuries", { team: teamId, season }, 30);
     content.innerHTML = `
-      ${breadcrumbs([{ label: "Ligas", href: "#/" }, { label: "Time", href: `#/time/${teamId}/${leagueId}/${season}` }, { label: "Desfalques", href: "" }])}
+      ${breadcrumbs([{ label: "Ligas", href: "#/ligas" }, { label: "Time", href: `#/time/${teamId}/${leagueId}/${season}` }, { label: "Desfalques", href: "" }])}
       <div class="page-head">
         <p class="page-eyebrow">${escapeHtml(league?.name || "")} · ${season}</p>
         <h1 class="page-title">Lesões e Desfalques</h1>

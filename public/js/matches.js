@@ -402,6 +402,8 @@ async function showDayStandingsSlide(index) {
   body.innerHTML = live ? renderDayStandingsSlide(slide, live.rows, live.movement, live.playing) : renderDayStandingsSlide(slide, rows, movement);
   const card = dayStandingsEl("day-standings");
   card?.classList.toggle("is-paused", dayStandings.userPaused || dayStandings.hoverPaused);
+  const counter = dayStandingsEl("day-standings-counter");
+  if (counter) counter.textContent = dayStandings.slides.length > 1 ? `${dayStandings.index + 1} / ${dayStandings.slides.length}` : "";
   fitDayStandings();
   // Um temporizador invisível (animação CSS de 15s) comanda a troca: pausar a
   // animação (mouse em cima, foco ou botão de pausa) pausa a rotação sem dessincronizar.
@@ -531,6 +533,15 @@ async function renderMatchesOfDay(selectedDate, statusFilter = "all") {
   const document = view.document;
   const currentDate = selectedDate || getLocalDateString(new Date());
   const dateInfo = formatDateDisplayBR(currentDate);
+  const todayStr = getLocalDateString(new Date());
+  const shiftIsoDate = (iso, delta) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, (m || 1) - 1, (d || 1) + delta);
+    return getLocalDateString(dt);
+  };
+  const yesterdayStr = shiftIsoDate(todayStr, -1);
+  const tomorrowStr = shiftIsoDate(todayStr, 1);
+  const showFavBanner = typeof UserPrefs !== "undefined" && !UserPrefs.getFavoriteTeam() && !UserPrefs.hasOnboarded();
 
   app.innerHTML = `
     <div class="day-layout">
@@ -541,6 +552,7 @@ async function renderMatchesOfDay(selectedDate, statusFilter = "all") {
             <span class="page-eyebrow">CLASSIFICAÇÃO</span>
             <div class="day-standings-controls">
               <button type="button" class="day-standings-btn" data-standings="prev" aria-label="Campeonato anterior">‹</button>
+              <span class="day-standings-counter" id="day-standings-counter" aria-live="polite"></span>
               <button type="button" class="day-standings-btn" data-standings="pause" aria-label="Pausar troca automática" aria-pressed="false">❚❚</button>
               <button type="button" class="day-standings-btn" data-standings="next" aria-label="Próximo campeonato">›</button>
             </div>
@@ -551,7 +563,24 @@ async function renderMatchesOfDay(selectedDate, statusFilter = "all") {
 
       <section class="day-main" aria-label="Jogos do dia">
         <h1 class="sr-only">Jogos do dia, ${escapeHtml(dateInfo.full)}</h1>
+        ${showFavBanner ? `
+          <div class="fav-prompt-banner" id="fav-prompt-banner">
+            <div class="fav-prompt-text">
+              <span style="color:var(--signal);display:inline-flex;">${icon("star", 16)}</span>
+              <span><strong>Personalize sua rodada:</strong> escolha seu time do coração para destacá-lo no topo e receber alertas de gol.</span>
+            </div>
+            <div class="fav-prompt-actions">
+              <button type="button" class="btn small" id="btn-banner-pick-team">Escolher time</button>
+              <button type="button" class="btn ghost small" id="btn-banner-dismiss-team">Agora não</button>
+            </div>
+          </div>
+        ` : ""}
         <div class="day-selector-bar">
+          <div class="day-quick-nav" role="group" aria-label="Navegação rápida de datas">
+            <button type="button" class="day-quick-btn ${currentDate === yesterdayStr ? 'active' : ''}" data-quick-date="${yesterdayStr}">‹ Ontem</button>
+            <button type="button" class="day-quick-btn ${currentDate === todayStr ? 'active' : ''}" data-quick-date="${todayStr}">Hoje</button>
+            <button type="button" class="day-quick-btn ${currentDate === tomorrowStr ? 'active' : ''}" data-quick-date="${tomorrowStr}">Amanhã ›</button>
+          </div>
           <div class="matches-day-filters" id="day-status-filters" role="group" aria-label="Filtrar partidas">
             <button class="matches-day-filter-btn ${statusFilter === 'all' ? 'active' : ''}" data-filter="all">Todos</button>
             <button class="matches-day-filter-btn ${statusFilter === 'live' ? 'active' : ''}" data-filter="live">● Ao Vivo</button>
@@ -565,11 +594,28 @@ async function renderMatchesOfDay(selectedDate, statusFilter = "all") {
           </div>
         </div>
         <div id="day-spotlight"></div>
-        <div class="day-section-head"><h2>Partidas</h2><span id="day-visible-count" aria-live="polite"></span></div>
+        <div class="day-section-head">
+          <h2>Partidas</h2>
+          <div class="day-section-meta">
+            <span id="day-visible-count" aria-live="polite"></span>
+            <span class="day-sync-stamp" id="day-sync-stamp"></span>
+          </div>
+        </div>
         <div id="day-matches-content">${skeletonTable()}</div>
       </section>
     </div>
   `;
+
+  document.getElementById("btn-banner-pick-team")?.addEventListener("click", () => showOnboardingModal(false));
+  document.getElementById("btn-banner-dismiss-team")?.addEventListener("click", () => {
+    UserPrefs.setOnboarded();
+    document.getElementById("fav-prompt-banner")?.remove();
+  });
+  document.querySelectorAll("[data-quick-date]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      location.hash = `#/jogos-do-dia/${btn.dataset.quickDate}`;
+    });
+  });
 
   // Listeners de data
   document.getElementById("btn-refresh-day")?.addEventListener("click", async () => {

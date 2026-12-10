@@ -16,6 +16,8 @@ async function router() {
   document.querySelectorAll('#onboarding-modal-backdrop, #player-match-modal-backdrop, #squad-picker-backdrop').forEach(modal => modal.remove());
   const notificationModal = document.getElementById('notif-modal-backdrop');
   if (notificationModal) { notificationModal.hidden = true; notificationModal.style.display = 'none'; }
+  const searchModal = document.getElementById('global-search-backdrop');
+  if (searchModal) { searchModal.hidden = true; searchModal.style.display = 'none'; }
   routeController.abort();
   routeController = new AbortController();
   const shell = document.getElementById("app");
@@ -116,12 +118,17 @@ function initApp() {
   document.getElementById("btn-fav-team-header")?.addEventListener("click", () => {
     showOnboardingModal(true);
   });
-
-  if (!UserPrefs.hasOnboarded()) {
-    setTimeout(() => {
-      showOnboardingModal(false);
-    }, 700);
-  }
+  document.getElementById("btn-global-search")?.addEventListener("click", () => {
+    if (typeof openGlobalSearchModal === "function") openGlobalSearchModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
+      e.preventDefault();
+      if (typeof openGlobalSearchModal === "function") openGlobalSearchModal();
+    }
+  });
 
   document.querySelectorAll("[data-nav]").forEach(el => {
     el.addEventListener("click", () => {

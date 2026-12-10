@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="editorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutStats — 3 Direções Visuais Awwwards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & SHARED MECHANICS
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Focus rings */
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+
+    /* ============================================================
+       FLOATING CONCEPT SWITCHER (Hidden in ?clean=1 screenshot mode)
+       ============================================================ */
+    .director-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: #101113;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 13px;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+    body.is-clean .director-bar { display: none; }
+    .director-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #a1a1aa;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .director-btn:hover { color: #ffffff; }
+    .director-btn.active { background: #f4f4f5; color: #09090b; }
+
+    /* ============================================================
+       CONCEPT SHELL VISIBILITY
+       ============================================================ */
+    .concept-view { display: none; min-height: 100vh; }
+    html[data-theme="editorial"] #view-editorial { display: block; }
+    html[data-theme="broadcast"] #view-broadcast { display: block; }
+    html[data-theme="swiss"] #view-swiss { display: block; }
+
+    /* Club crest token badges (crisp vector shields using real club colors) */
+    .crest-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    /* ============================================================
+       1. EDITORIAL MATCHDAY — REVISTA DE FUTEBOL NOCTURNA
+       ============================================================ */
+    #view-editorial {
+      --bg: #0c0b09;
+      --surface: #14120f;
+      --surface-2: #1c1915;
+      --rule: #2a251f;
+      --rule-strong: #433b32;
+      --ink: #f4efe6;
+      --ink-dim: #a89f92;
+      --ink-muted: #7b7267;
+      --brass: #d9ac5e;
+      --live: #e5483f;
+      --pos: #3fa36d;
+      --focus: #d9ac5e;
+      background:
+        radial-gradient(900px 420px at 82% -10%, rgba(168, 22, 30, 0.14), transparent 65%),
+        radial-gradient(760px 420px at 14% 0%, rgba(217, 172, 94, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding-bottom: 104px;
+    }
+    #view-editorial ::selection { background: var(--brass); color: #0c0b09; }
+
+    .ed-wrap { max-width: 1380px; margin: 0 auto; padding: 0 36px; }
+
+    /* Masthead */
+    .ed-header {
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 0;
+    }
+    .ed-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .ed-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ed-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-strong);
+    }
+    .ed-wordmark {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .ed-wordmark em {
+      font-style: italic;
+      color: var(--brass);
+    }
+    .ed-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .ed-nav-btn {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .ed-nav-btn:hover { color: var(--ink); }
+    .ed-nav-btn.active { color: var(--ink); }
+    .ed-nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -19px;
+      height: 2px;
+      background: var(--brass);
+    }
+    .ed-nav-live-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #ff8e86;
+    }
+    .ed-live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--live);
+    }
+    .ed-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ed-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--ink-dim);
+      font-size: 13px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .ed-search-btn:hover { border-color: var(--rule-strong); color: var(--ink); }
+    .ed-kbd {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-muted);
+    }
+    .ed-icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dim);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .ed-icon-btn:hover { border-color: var(--brass); color: var(--ink); }
+
+    /* Sub-bar: Date & Filters */
+    .ed-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 0 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ed-date-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ed-day-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .ed-day-btn:hover { color: var(--ink); }
+    .ed-day-btn.active {
+      background: var(--ink);
+      color: #0c0b09;
+      font-weight: 600;
+    }
+    .ed-date-stamp {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-left: 10px;
+    }
+    .ed-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ed-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      transition: all 0.18s ease;
+    }
+    .ed-pill:hover { border-color: var(--rule-strong); color: var(--ink); }
+    .ed-pill.active {
+      border-color: var(--brass);
+      background: rgba(217, 172, 94, 0.12);
+      color: var(--brass);
+    }
+
+    /* Editorial Hero Spread */
+    .ed-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      padding: 40px 0 44px;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+    .ed-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+      margin-bottom: 16px;
+    }
+    .ed-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(229, 72, 63, 0.16);
+      color: #ff9c96;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ed-hero-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(44px, 5vw, 66px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .ed-hero-title em {
+      font-style: italic;
+      color: var(--brass);
+    }
+    .ed-hero-sub {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-dim);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+    .ed-hero-events {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+    .ed-hero-events strong { color: var(--ink); font-weight: 600; }
+    .ed-hero-events span.min {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--brass);
+      margin-right: 4px;
+    }
+
+    /* Editorial Club-Atmosphere Score Stage */
+    .ed-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      background:
+        radial-gradient(circle at 18% 50%, rgba(196, 22, 28, 0.42), transparent 58%),
+        radial-gradient(circle at 82% 50%, rgba(14, 118, 68, 0.42), transparent 58%),
+        #12100e;
+      padding: 34px 28px;
+    }
+    .ed-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+    .ed-stage-club {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .ed-crest-lg {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      font-size: 15px;
+      border: 2px solid var(--ring);
+      background: rgba(12, 11, 9, 0.72);
+      color: var(--ink);
+    }
+    .ed-stage-name {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+    .ed-stage-pos {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+    }
+    .ed-score-giant {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 76px;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .ed-score-sep {
+      color: var(--brass);
+      margin: 0 6px;
+    }
+    .ed-stage-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 239, 230, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+    .ed-stage-link {
+      color: var(--brass);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* Editorial Main Grid */
+    .ed-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 52px;
+      padding-top: 38px;
+      align-items: start;
+    }
+    .ed-league-block { margin-bottom: 38px; }
+    .ed-league-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 14px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 4px;
+    }
+    .ed-league-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ed-flag-plate {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: #efeae0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .ed-flag-plate img { width: 18px; height: 18px; object-fit: contain; }
+    .ed-league-name {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 400;
+    }
+    .ed-league-round {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+
+    /* Editorial Match Row — hairline divided, club color in crest ring + hover wash */
+    .ed-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 92px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 12px;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+    .ed-row:hover {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--h) 14%, transparent), rgba(255,255,255,0.03) 50%, color-mix(in srgb, var(--a) 14%, transparent));
+    }
+    .ed-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+    }
+    .ed-time.is-live { color: #ff8e86; font-weight: 600; }
+    .ed-team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ed-team.home { justify-content: flex-end; text-align: right; }
+    .ed-team-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ed-crest-sm {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      font-size: 10px;
+      border: 2px solid var(--ring);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .ed-row-score {
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+    .ed-row-score.is-live {
+      border-color: rgba(229, 72, 63, 0.55);
+      background: rgba(229, 72, 63, 0.1);
+      color: #fff;
+    }
+    .ed-row-action {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dim);
+      margin-left: auto;
+    }
+    .ed-row-action:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Editorial Sticky Standings Almanac */
+    .ed-aside {
+      position: sticky;
+      top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 22px 22px 18px;
+    }
+    .ed-aside-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .ed-aside-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .ed-aside-pager {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+    .ed-pager-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dim);
+    }
+    .ed-pager-btn:hover { border-color: var(--brass); color: var(--ink); }
+    .ed-progress-track {
+      height: 2px;
+      background: var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .ed-progress-fill {
+      width: 58%;
+      height: 100%;
+      background: var(--brass);
+    }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .ed-table th {
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ed-table th:nth-child(2) { text-align: left; }
+    .ed-table td {
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(42, 37, 31, 0.7);
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+    }
+    .ed-table td:nth-child(2) {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .ed-table td.pts { color: var(--ink); font-weight: 600; }
+    .ed-pos-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .ed-pos-chip.g4 { background: rgba(63, 163, 109, 0.18); color: #7be0a7; }
+    .ed-pos-chip.z4 { background: rgba(229, 72, 63, 0.18); color: #ff9c96; }
+    .ed-club-cell { display: flex; align-items: center; gap: 8px; }
+    .ed-dot-club { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ed-delta-up { color: #7be0a7; font-size: 11px; margin-left: 4px; }
+    .ed-delta-dn { color: #ff9c96; font-size: 11px; margin-left: 4px; }
+    .ed-caption {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       2. BROADCAST PRECISION — TELEMETRIA DE ESTÁDIO
+       ============================================================ */
+    #view-broadcast {
+      --bg: #080a0e;
+      --panel: #10141b;
+      --panel-2: #161c26;
+      --line: #212a38;
+      --line-hi: #324055;
+      --ink: #f2f5fa;
+      --ink-dim: #92a0b5;
+      --ink-muted: #66758c;
+      --signal: #c8f135;
+      --signal-ink: #080a0e;
+      --live: #ff3b4e;
+      --focus: #c8f135;
+      background:
+        radial-gradient(700px 320px at 50% -10%, rgba(200, 241, 53, 0.06), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      padding-bottom: 104px;
+    }
+    #view-broadcast ::selection { background: var(--signal); color: var(--signal-ink); }
+
+    .bc-wrap { max-width: 1420px; margin: 0 auto; padding: 0 28px; }
+
+    /* Broadcast Command Header */
+    .bc-header {
+      background: #0b0e14;
+      border-bottom: 1px solid var(--line);
+    }
+    .bc-header-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .bc-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bc-brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .bc-wordmark {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .bc-wordmark span { color: var(--signal); }
+    .bc-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .bc-tab {
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .bc-tab:hover { color: var(--ink); }
+    .bc-tab.active {
+      background: var(--signal);
+      color: var(--signal-ink);
+    }
+    .bc-status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bc-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 59, 78, 0.14);
+      border: 1px solid rgba(255, 59, 78, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ff8e99;
+      white-space: nowrap;
+    }
+    .bc-pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--live);
+      animation: bc-blink 1.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes bc-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .bc-sync-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    /* Broadcast Control Deck */
+    .bc-deck {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 0;
+    }
+    .bc-seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+    .bc-seg-btn {
+      padding: 8px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      border-right: 1px solid var(--line);
+    }
+    .bc-seg-btn:last-child { border-right: none; }
+    .bc-seg-btn.active { background: var(--panel-2); color: var(--signal); }
+
+    /* Broadcast Hero Console */
+    .bc-hero {
+      position: relative;
+      border-radius: 14px;
+      border: 1px solid var(--line-hi);
+      background:
+        linear-gradient(115deg, rgba(196, 22, 28, 0.32) 0%, rgba(16, 20, 27, 0.96) 36%, rgba(16, 20, 27, 0.96) 64%, rgba(15, 122, 69, 0.32) 100%);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .bc-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+    .bc-hero-body {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 32px;
+    }
+    .bc-hero-team {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bc-hero-team.away { justify-content: flex-end; text-align: right; }
+    .bc-shield-xl {
+      width: 58px; height: 58px;
+      border-radius: 12px;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      background: var(--c1);
+      color: #fff;
+      border: 2px solid var(--c2);
+    }
+    .bc-hero-club-name {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .bc-hero-scorers {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+      margin-top: 4px;
+    }
+    .bc-score-console {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: rgba(8, 10, 14, 0.84);
+      border: 1px solid var(--line-hi);
+    }
+    .bc-score-num {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+    }
+    .bc-score-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--signal);
+      letter-spacing: 0.06em;
+    }
+    .bc-telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(8, 10, 14, 0.55);
+    }
+    .bc-stat-cell {
+      padding: 12px 24px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bc-stat-cell:last-child { border-right: none; }
+    .bc-stat-nums {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .bc-stat-label { color: var(--ink-muted); font-size: 11.5px; font-weight: 500; }
+    .bc-bar-dual {
+      height: 4px;
+      border-radius: 4px;
+      background: #232c3b;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    /* Broadcast Main Split */
+    .bc-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 24px;
+      align-items: start;
+    }
+    .bc-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .bc-card-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .bc-crest-plate {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: #e9eef5;
+      display: inline-flex; align-items: center; justify-content: center; padding: 3px;
+    }
+    .bc-crest-plate img { width: 18px; height: 18px; object-fit: contain; }
+    .bc-card-title {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .bc-card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+    }
+
+    /* Broadcast Match Row */
+    .bc-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 86px minmax(0, 1fr) 88px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s ease;
+    }
+    .bc-row:last-child { border-bottom: none; }
+    .bc-row:hover { background: #151b24; }
+    .bc-row-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+    }
+    .bc-row-clock.live { color: #ff8e99; }
+    .bc-team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .bc-team.home { justify-content: flex-end; text-align: right; }
+    .bc-team-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bc-code-chip {
+      width: 34px; height: 26px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--c1);
+      color: var(--ct, #fff);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .bc-score-pill {
+      text-align: center;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #0a0d12;
+      border: 1px solid var(--line-hi);
+    }
+    .bc-score-pill.live {
+      border-color: var(--live);
+      color: #ffffff;
+    }
+    .bc-row-cta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+    }
+    .bc-row:hover .bc-row-cta { color: var(--signal); }
+
+    /* Broadcast Standings */
+    .bc-aside { position: sticky; top: 20px; }
+    .bc-league-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0c1016;
+    }
+    .bc-ltab {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-dim);
+    }
+    .bc-ltab.active { background: var(--signal); color: var(--signal-ink); }
+    .bc-sweep { height: 2px; background: var(--line); }
+    .bc-sweep-bar { width: 42%; height: 100%; background: var(--signal); }
+    .bc-table { width: 100%; border-collapse: collapse; }
+    .bc-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 10px 10px 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+    }
+    .bc-table th:nth-child(2) { text-align: left; }
+    .bc-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(33, 42, 56, 0.7);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+      text-align: right;
+    }
+    .bc-table td:nth-child(2) {
+      text-align: left;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bc-table td.pts { color: var(--ink); font-weight: 700; }
+    .bc-pos {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 5px; font-size: 11.5px; font-weight: 700;
+    }
+    .bc-pos.g4 { background: rgba(200, 241, 53, 0.16); color: var(--signal); }
+    .bc-pos.z4 { background: rgba(255, 59, 78, 0.18); color: #ff8e99; }
+    .bc-delta {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      margin-left: 6px;
+    }
+    .bc-delta.up { background: rgba(34, 197, 94, 0.18); color: #6ee7b7; }
+    .bc-delta.dn { background: rgba(255, 59, 78, 0.18); color: #fda4af; }
+
+    /* ============================================================
+       3. ARCHITECTURAL BRUTALISM — PLACAR SUÍÇO (DAYLIGHT HIGH-CONTRAST)
+       ============================================================ */
+    #view-swiss {
+      --paper: #f3f0e8;
+      --white: #fbfaf6;
+      --ink: #0e0e0c;
+      --ink-dim: #4c4a43;
+      --ink-muted: #6e6b62;
+      --rule: #0e0e0c;
+      --rule-soft: #cdc8bc;
+      --live: #d6281c;
+      --g4: #0d7a43;
+      --focus: #d6281c;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      padding-bottom: 104px;
+    }
+    #view-swiss ::selection { background: var(--ink); color: var(--paper); }
+
+    .sw-wrap { max-width: 1420px; margin: 0 auto; padding: 0 28px; }
+
+    /* Swiss Architectural Grid Header */
+    .sw-header {
+      border-bottom: 2px solid var(--rule);
+      background: var(--paper);
+    }
+    .sw-header-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+    }
+    .sw-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 26px 16px 0;
+      border-right: 1px solid var(--rule);
+    }
+    .sw-brand img { width: 30px; height: 30px; border-radius: 2px; }
+    .sw-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .sw-nav {
+      display: flex;
+      align-items: stretch;
+    }
+    .sw-nav-btn {
+      padding: 0 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border-right: 1px solid var(--rule-soft);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .sw-nav-btn:hover { background: rgba(14,14,12,0.06); }
+    .sw-nav-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-right-color: var(--ink);
+    }
+    .sw-header-right {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--rule);
+    }
+    .sw-day-cell {
+      padding: 0 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      border-right: 1px solid var(--rule-soft);
+      color: var(--ink-dim);
+    }
+    .sw-day-cell:last-child { border-right: none; }
+    .sw-day-cell.active { background: var(--live); color: #ffffff; }
+
+    /* Swiss Monumental Hero Scoreboard */
+    .sw-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      border-bottom: 2px solid var(--rule);
+    }
+    .sw-hero-left {
+      padding: 36px 36px 32px 0;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .sw-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sw-live-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      background: var(--live);
+      color: #ffffff;
+    }
+    .sw-headline {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4.1vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .sw-hero-foot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      padding-top: 16px;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+    }
+    .sw-hero-foot strong { display: block; font-size: 15px; margin-top: 3px; }
+    .sw-hero-right {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--white);
+    }
+    .sw-poster-split {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+    }
+    .sw-club-block {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+    .sw-club-block.home { background: #b8141a; }
+    .sw-club-block.away { background: #0b6639; text-align: right; align-items: flex-end; }
+    .sw-club-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border: 1px solid rgba(255,255,255,0.45);
+      width: fit-content;
+    }
+    .sw-club-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .sw-poster-score {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .sw-poster-score span.min {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #ff9c96;
+      margin-top: 10px;
+    }
+    .sw-poster-bar {
+      border-top: 1px solid var(--rule);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+
+    /* Swiss Main Two-Column Grid */
+    .sw-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      align-items: start;
+    }
+    .sw-col-left {
+      padding: 32px 32px 0 0;
+      border-right: 1px solid var(--rule);
+    }
+    .sw-col-right {
+      padding: 32px 0 0 28px;
+      position: sticky;
+      top: 16px;
+    }
+    .sw-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--rule);
+      margin-bottom: 0;
+    }
+    .sw-sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sw-col-right .sw-sec-title { font-size: 19px; }
+    .sw-sec-title img { width: 20px; height: 20px; object-fit: contain; }
+    .sw-sec-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Swiss Match Rows */
+    .sw-list { margin-bottom: 36px; background: var(--white); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+    .sw-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 92px minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .sw-row:hover { background: #ece8dd; }
+    .sw-row.is-live {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .sw-row.is-live:hover { background: #1d1d19; }
+    .sw-clock {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sw-row.is-live .sw-clock { color: #ff8e86; }
+    .sw-team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sw-team.home { justify-content: flex-end; text-align: right; }
+    .sw-swatch {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      background: var(--c1);
+      border: 1.5px solid var(--c2);
+    }
+    .sw-team-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sw-score {
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid currentColor;
+    }
+    .sw-row.is-live .sw-score {
+      background: var(--live);
+      border-color: var(--live);
+      color: #ffffff;
+    }
+    .sw-link-cell {
+      text-align: right;
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Swiss Standings Table */
+    .sw-table-wrap {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      margin-top: 14px;
+    }
+    .sw-table { width: 100%; border-collapse: collapse; }
+    .sw-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--rule);
+      text-align: right;
+      background: var(--paper);
+    }
+    .sw-table th:nth-child(2) { text-align: left; }
+    .sw-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--rule-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 12.5px;
+      text-align: right;
+    }
+    .sw-table td:nth-child(2) {
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .sw-table tr:last-child td { border-bottom: none; }
+    .sw-pos-sq {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; font-weight: 700; font-size: 11.5px;
+    }
+    .sw-pos-sq.g4 { background: var(--g4); color: #ffffff; }
+    .sw-pos-sq.z4 { background: var(--live); color: #ffffff; }
+    .sw-delta-up { color: var(--g4); font-weight: 700; font-size: 11px; margin-left: 5px; }
+    .sw-delta-dn { color: var(--live); font-weight: 700; font-size: 11px; margin-left: 5px; }
+    .sw-proto-note {
+      margin-top: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (Mobile 390px)
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .ed-hero, .ed-main, .bc-main, .sw-hero, .sw-main { grid-template-columns: 1fr; }
+      .ed-aside, .bc-aside, .sw-col-right { position: static; }
+      .sw-hero-left, .sw-col-left { border-right: none; padding-right: 0; }
+      .sw-col-right { padding-left: 0; }
+      .sw-header-grid { grid-template-columns: 1fr; }
+      .sw-brand { border-right: none; border-bottom: 1px solid var(--rule); padding: 14px 0; }
+      .sw-nav { overflow-x: auto; border-bottom: 1px solid var(--rule); }
+      .sw-nav-btn { padding: 12px 14px; white-space: nowrap; }
+      .sw-header-right { border-left: none; }
+      .sw-day-cell { padding: 10px 14px; flex: 1; text-align: center; }
+    }
+    @media (max-width: 720px) {
+      .ed-wrap, .bc-wrap, .sw-wrap { padding: 0 16px; }
+      .ed-nav, .bc-nav, .ed-search-btn { display: none; }
+      .ed-filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .ed-pill { white-space: nowrap; flex-shrink: 0; }
+      .ed-hero { padding: 24px 0; gap: 24px; }
+      .ed-score-giant { font-size: 56px; }
+      .ed-row { grid-template-columns: 52px minmax(0,1fr) 68px minmax(0,1fr); gap: 8px; padding: 13px 6px; }
+      .ed-row-action { display: none; }
+      .bc-sync-chip { display: none; }
+      .bc-hero-body { grid-template-columns: 1fr; text-align: center; padding: 20px 16px; gap: 16px; }
+      .bc-hero-team, .bc-hero-team.away { justify-content: center; text-align: center; flex-direction: column; gap: 8px; }
+      .bc-telemetry-strip { grid-template-columns: 1fr; }
+      .bc-stat-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .bc-row { grid-template-columns: 50px minmax(0,1fr) 68px minmax(0,1fr); padding: 11px 12px; gap: 8px; }
+      .bc-row-cta { display: none; }
+      .sw-hero-foot { grid-template-columns: 1fr; gap: 12px; }
+      .sw-poster-split { grid-template-columns: 1fr; }
+      .sw-club-block.away { align-items: flex-start; text-align: left; }
+      .sw-row { grid-template-columns: 50px minmax(0,1fr) 72px minmax(0,1fr); padding: 12px 10px; gap: 8px; }
+      .sw-link-cell { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Switcher -->
+  <div class="director-bar" role="tablist" aria-label="Direções Visuais FutStats">
+    <button class="director-btn active" data-set-theme="editorial" role="tab" aria-selected="true">1. Editorial Matchday</button>
+    <button class="director-btn" data-set-theme="broadcast" role="tab" aria-selected="false">2. Broadcast Precision</button>
+    <button class="director-btn" data-set-theme="swiss" role="tab" aria-selected="false">3. Placar Suíço</button>
+  </div>
+
+  <!-- ============================================================
+       CONCEPT 1: EDITORIAL MATCHDAY (REVISTA DE FUTEBOL NOCTURNA)
+       ============================================================ -->
+  <div id="view-editorial" class="concept-view">
+    <header class="ed-header">
+      <div class="ed-wrap ed-header-inner">
+        <a class="ed-brand" href="#editorial">
+          <img src="../../public/icon-192.png" alt="FutStats">
+          <span class="ed-wordmark">Fut<em>Stats</em></span>
+        </a>
+        <nav class="ed-nav" aria-label="Navegação Editorial">
+          <button class="ed-nav-btn active">Jogos do Dia</button>
+          <button class="ed-nav-btn">Ao Vivo <span class="ed-nav-live-count"><span class="ed-live-dot"></span>3</span></button>
+          <button class="ed-nav-btn">Ligas &amp; Copas</button>
+          <button class="ed-nav-btn">Seu Time</button>
+        </nav>
+        <div class="ed-actions">
+          <button class="ed-search-btn" type="button">
+            <span>Buscar clube ou liga</span>
+            <span class="ed-kbd">/</span>
+          </button>
+          <button class="ed-icon-btn" type="button" aria-label="Alertas">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ed-wrap">
+      <div class="ed-subbar">
+        <div class="ed-date-strip">
+          <button class="ed-day-btn" type="button">Ontem</button>
+          <button class="ed-day-btn active" type="button">Hoje</button>
+          <button class="ed-day-btn" type="button">Amanhã</button>
+          <span class="ed-date-stamp tabular">QUI · 10 DEZ · ATUALIZADO 20:04</span>
+        </div>
+        <div class="ed-filters">
+          <button class="ed-pill active" type="button">Todos (14)</button>
+          <button class="ed-pill" type="button">Ao Vivo (3)</button>
+          <button class="ed-pill" type="button">Próximos (7)</button>
+          <button class="ed-pill" type="button">Encerrados (4)</button>
+        </div>
+      </div>
+
+      <!-- Editorial Hero Spread -->
+      <section class="ed-hero">
+        <div>
+          <div class="ed-hero-meta">
+            <span class="ed-live-tag"><span class="ed-live-dot"></span>AO VIVO · 67'</span>
+            <span>BRASILEIRÃO SÉRIE A · RODADA 36</span>
+            <span>MARACANÃ</span>
+          </div>
+          <h1 class="ed-hero-title">Flamengo <em>contra</em> Palmeiras decide a ponta da tabela</h1>
+          <p class="ed-hero-sub">Com a vitória parcial no Rio, o Flamengo ultrapassa o Palmeiras nos critérios de desempate e assume a liderança ao vivo com 71 pontos.</p>
+          <div class="ed-hero-events">
+            <div><span class="min">18'</span><strong>Pedro</strong> (FLA)</div>
+            <div><span class="min">41'</span><strong>Estêvão</strong> (PAL)</div>
+            <div><span class="min">62'</span><strong>Arrascaeta</strong> (FLA)</div>
+          </div>
+        </div>
+
+        <div class="ed-stage">
+          <div class="ed-stage-grid">
+            <div class="ed-stage-club">
+              <div class="crest-badge ed-crest-lg" style="--ring:#d61f26;">FLA</div>
+              <div>
+                <div class="ed-stage-name">Flamengo</div>
+                <div class="ed-stage-pos">1º AO VIVO · 71 PTS</div>
+              </div>
+            </div>
+            <div class="ed-score-giant tabular">2<span class="ed-score-sep">—</span>1</div>
+            <div class="ed-stage-club">
+              <div class="crest-badge ed-crest-lg" style="--ring:#15844d;">PAL</div>
+              <div>
+                <div class="ed-stage-name">Palmeiras</div>
+                <div class="ed-stage-pos">2º AO VIVO · 69 PTS</div>
+              </div>
+            </div>
+          </div>
+          <div class="ed-stage-footer">
+            <span class="tabular">POSSE 54% · 46% · FINALIZAÇÕES 11 · 8</span>
+            <a class="ed-stage-link" href="#editorial">Abrir partida →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content + Sticky Standings Almanac -->
+      <div class="ed-main">
+        <div>
+          <section class="ed-league-block">
+            <div class="ed-league-head">
+              <div class="ed-league-title-wrap">
+                <span class="ed-flag-plate"><img src="../../public/flags/br.png" alt="Brasil"></span>
+                <h2 class="ed-league-name">Brasileirão Série A</h2>
+              </div>
+              <span class="ed-league-round">RODADA 36 · 4 JOGOS</span>
+            </div>
+
+            <a class="ed-row" href="#editorial" style="--h:#d61f26; --a:#15844d;">
+              <span class="ed-time is-live tabular">67'</span>
+              <div class="ed-team home"><span class="ed-team-name">Flamengo</span><span class="crest-badge ed-crest-sm" style="--ring:#d61f26;">FLA</span></div>
+              <div class="ed-row-score is-live tabular">2 — 1</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#15844d;">PAL</span><span class="ed-team-name">Palmeiras</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="ed-row" href="#editorial" style="--h:#ffffff; --a:#d61f26;">
+              <span class="ed-time is-live tabular">54'</span>
+              <div class="ed-team home"><span class="ed-team-name">Botafogo</span><span class="crest-badge ed-crest-sm" style="--ring:#e5e7eb;">BOT</span></div>
+              <div class="ed-row-score is-live tabular">1 — 0</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#d61f26;">SAO</span><span class="ed-team-name">São Paulo</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="ed-row" href="#editorial" style="--h:#d4d4d8; --a:#a1a1aa;">
+              <span class="ed-time tabular">21:30</span>
+              <div class="ed-team home"><span class="ed-team-name">Corinthians</span><span class="crest-badge ed-crest-sm" style="--ring:#e4e4e7;">COR</span></div>
+              <div class="ed-row-score tabular">vs</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#9ca3af;">CAM</span><span class="ed-team-name">Atlético-MG</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="ed-row" href="#editorial" style="--h:#0d6efd; --a:#e63946;">
+              <span class="ed-time tabular">ENC</span>
+              <div class="ed-team home"><span class="ed-team-name">Cruzeiro</span><span class="crest-badge ed-crest-sm" style="--ring:#2563eb;">CRU</span></div>
+              <div class="ed-row-score tabular">3 — 1</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#e63946;">INT</span><span class="ed-team-name">Internacional</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+          </section>
+
+          <section class="ed-league-block">
+            <div class="ed-league-head">
+              <div class="ed-league-title-wrap">
+                <span class="ed-flag-plate"><img src="../../public/flags/eu.png" alt="UEFA"></span>
+                <h2 class="ed-league-name">UEFA Champions League</h2>
+              </div>
+              <span class="ed-league-round">FASE DE LIGA · RODADA 6</span>
+            </div>
+
+            <a class="ed-row" href="#editorial" style="--h:#d9ac5e; --a:#e11d48;">
+              <span class="ed-time is-live tabular">81'</span>
+              <div class="ed-team home"><span class="ed-team-name">Real Madrid</span><span class="crest-badge ed-crest-sm" style="--ring:#d9ac5e;">RMA</span></div>
+              <div class="ed-row-score is-live tabular">2 — 2</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#e11d48;">ARS</span><span class="ed-team-name">Arsenal</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="ed-row" href="#editorial" style="--h:#60a5fa; --a:#ef4444;">
+              <span class="ed-time tabular">ENC</span>
+              <div class="ed-team home"><span class="ed-team-name">Manchester City</span><span class="crest-badge ed-crest-sm" style="--ring:#60a5fa;">MCI</span></div>
+              <div class="ed-row-score tabular">1 — 0</div>
+              <div class="ed-team"><span class="crest-badge ed-crest-sm" style="--ring:#ef4444;">BAY</span><span class="ed-team-name">Bayern München</span></div>
+              <span class="ed-row-action" aria-hidden="true">→</span>
+            </a>
+          </section>
+        </div>
+
+        <aside class="ed-aside" aria-label="Classificação ao vivo">
+          <div class="ed-aside-head">
+            <h2 class="ed-aside-title">Brasileirão</h2>
+            <div class="ed-aside-pager">
+              <button class="ed-pager-btn" type="button" aria-label="Liga anterior">‹</button>
+              <span class="tabular">1 / 5</span>
+              <button class="ed-pager-btn" type="button" aria-label="Próxima liga">›</button>
+            </div>
+          </div>
+          <div class="ed-progress-track"><div class="ed-progress-fill"></div></div>
+          <table class="ed-table tabular">
+            <thead>
+              <tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>PTS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ed-pos-chip g4">1</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#d61f26;"></span>Flamengo<span class="ed-delta-up">▲1</span></div></td><td>36</td><td>+31</td><td class="pts">71</td></tr>
+              <tr><td><span class="ed-pos-chip g4">2</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#15844d;"></span>Palmeiras<span class="ed-delta-dn">▼1</span></div></td><td>36</td><td>+29</td><td class="pts">69</td></tr>
+              <tr><td><span class="ed-pos-chip g4">3</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#e5e7eb;"></span>Botafogo</div></td><td>36</td><td>+24</td><td class="pts">68</td></tr>
+              <tr><td><span class="ed-pos-chip g4">4</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#2563eb;"></span>Cruzeiro</div></td><td>36</td><td>+15</td><td class="pts">61</td></tr>
+              <tr><td><span class="ed-pos-chip">5</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#d61f26;"></span>São Paulo</div></td><td>36</td><td>+12</td><td class="pts">59</td></tr>
+              <tr><td><span class="ed-pos-chip">6</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#e63946;"></span>Internacional</div></td><td>36</td><td>+10</td><td class="pts">57</td></tr>
+              <tr><td><span class="ed-pos-chip z4">17</span></td><td><div class="ed-club-cell"><span class="ed-dot-club" style="background:#f59e0b;"></span>Criciúma</div></td><td>36</td><td>-14</td><td class="pts">38</td></tr>
+            </tbody>
+          </table>
+          <div class="ed-caption">
+            <span>Instrument Serif + Plus Jakarta Sans</span>
+            <span>Dados ilustrativos</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONCEPT 2: BROADCAST PRECISION (TELEMETRIA DE ESTÁDIO)
+       ============================================================ -->
+  <div id="view-broadcast" class="concept-view">
+    <header class="bc-header">
+      <div class="bc-wrap bc-header-inner">
+        <a class="bc-brand" href="#broadcast">
+          <img src="../../public/icon-192.png" alt="FutStats">
+          <span class="bc-wordmark">FUT<span>STATS</span></span>
+        </a>
+        <nav class="bc-nav" aria-label="Navegação Broadcast">
+          <button class="bc-tab active">Jogos do Dia</button>
+          <button class="bc-tab">Ao Vivo</button>
+          <button class="bc-tab">Ligas &amp; Copas</button>
+          <button class="bc-tab">Seu Time</button>
+        </nav>
+        <div class="bc-status-group">
+          <span class="bc-live-badge"><span class="bc-pulse"></span>3 AO VIVO</span>
+          <span class="bc-sync-chip tabular">SYNC 20:04</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="bc-wrap">
+      <div class="bc-deck">
+        <div class="bc-seg">
+          <button class="bc-seg-btn" type="button">‹ ONTEM</button>
+          <button class="bc-seg-btn active" type="button">HOJE · 10/12</button>
+          <button class="bc-seg-btn" type="button">AMANHÃ ›</button>
+        </div>
+        <div class="bc-seg">
+          <button class="bc-seg-btn active" type="button">TODOS 14</button>
+          <button class="bc-seg-btn" type="button">AO VIVO 3</button>
+          <button class="bc-seg-btn" type="button">PRÓXIMOS 7</button>
+          <button class="bc-seg-btn" type="button">FIM 4</button>
+        </div>
+      </div>
+
+      <!-- Broadcast Hero Scoreboard Console -->
+      <section class="bc-hero">
+        <div class="bc-hero-top">
+          <span>BRASILEIRÃO SÉRIE A · RODADA 36 · MARACANÃ</span>
+          <span class="tabular" style="color:#ff8e99;font-weight:700;">● AO VIVO · 2º TEMPO</span>
+        </div>
+        <div class="bc-hero-body">
+          <div class="bc-hero-team">
+            <div class="crest-badge bc-shield-xl" style="--c1:#b91c1c;--c2:#111111;">FLA</div>
+            <div>
+              <div class="bc-hero-club-name">Flamengo</div>
+              <div class="bc-hero-scorers tabular">Pedro 18' · Arrascaeta 62'</div>
+            </div>
+          </div>
+
+          <div class="bc-score-console">
+            <div class="bc-score-num tabular">2 : 1</div>
+            <div class="bc-score-clock tabular">67' · +2 PTS AO VIVO</div>
+          </div>
+
+          <div class="bc-hero-team away">
+            <div>
+              <div class="bc-hero-club-name">Palmeiras</div>
+              <div class="bc-hero-scorers tabular">Estêvão 41'</div>
+            </div>
+            <div class="crest-badge bc-shield-xl" style="--c1:#0f7a45;--c2:#f4f4f5;">PAL</div>
+          </div>
+        </div>
+        <div class="bc-telemetry-strip">
+          <div class="bc-stat-cell">
+            <div class="bc-stat-nums tabular"><span>54%</span><span class="bc-stat-label">POSSE DE BOLA</span><span>46%</span></div>
+            <div class="bc-bar-dual"><span style="width:54%;background:#dc2626;"></span><span style="width:46%;background:#16a34a;"></span></div>
+          </div>
+          <div class="bc-stat-cell">
+            <div class="bc-stat-nums tabular"><span>11</span><span class="bc-stat-label">FINALIZAÇÕES</span><span>8</span></div>
+            <div class="bc-bar-dual"><span style="width:58%;background:#dc2626;"></span><span style="width:42%;background:#16a34a;"></span></div>
+          </div>
+          <div class="bc-stat-cell">
+            <div class="bc-stat-nums tabular"><span>1.84</span><span class="bc-stat-label">GOLS ESPERADOS (xG)</span><span>1.12</span></div>
+            <div class="bc-bar-dual"><span style="width:62%;background:#dc2626;"></span><span style="width:38%;background:#16a34a;"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bc-main">
+        <div>
+          <section class="bc-card">
+            <div class="bc-card-head">
+              <div class="bc-card-title-wrap">
+                <span class="bc-crest-plate"><img src="../../public/flags/br.png" alt="Brasil"></span>
+                <h2 class="bc-card-title">Brasileirão Série A</h2>
+              </div>
+              <span class="bc-card-meta tabular">RODADA 36 · 4 JOGOS</span>
+            </div>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock live tabular">● 67'</span>
+              <div class="bc-team home"><span class="bc-team-name">Flamengo</span><span class="crest-badge bc-code-chip" style="--c1:#b91c1c;">FLA</span></div>
+              <div class="bc-score-pill live tabular">2 - 1</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#0f7a45;">PAL</span><span class="bc-team-name">Palmeiras</span></div>
+              <span class="bc-row-cta">DETALHES →</span>
+            </a>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock live tabular">● 54'</span>
+              <div class="bc-team home"><span class="bc-team-name">Botafogo</span><span class="crest-badge bc-code-chip" style="--c1:#18181b;">BOT</span></div>
+              <div class="bc-score-pill live tabular">1 - 0</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#dc2626;">SAO</span><span class="bc-team-name">São Paulo</span></div>
+              <span class="bc-row-cta">DETALHES →</span>
+            </a>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock tabular">21:30</span>
+              <div class="bc-team home"><span class="bc-team-name">Corinthians</span><span class="crest-badge bc-code-chip" style="--c1:#27272a;">COR</span></div>
+              <div class="bc-score-pill tabular">VS</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#1f2937;">CAM</span><span class="bc-team-name">Atlético-MG</span></div>
+              <span class="bc-row-cta">PRÉVIA →</span>
+            </a>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock tabular">FIM</span>
+              <div class="bc-team home"><span class="bc-team-name">Cruzeiro</span><span class="crest-badge bc-code-chip" style="--c1:#1d4ed8;">CRU</span></div>
+              <div class="bc-score-pill tabular">3 - 1</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#dc2626;">INT</span><span class="bc-team-name">Internacional</span></div>
+              <span class="bc-row-cta">VÍDEO →</span>
+            </a>
+          </section>
+
+          <section class="bc-card">
+            <div class="bc-card-head">
+              <div class="bc-card-title-wrap">
+                <span class="bc-crest-plate"><img src="../../public/flags/eu.png" alt="UEFA"></span>
+                <h2 class="bc-card-title">UEFA Champions League</h2>
+              </div>
+              <span class="bc-card-meta tabular">FASE DE LIGA · RODADA 6</span>
+            </div>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock live tabular">● 81'</span>
+              <div class="bc-team home"><span class="bc-team-name">Real Madrid</span><span class="crest-badge bc-code-chip" style="--c1:#eab308;--ct:#09090b;">RMA</span></div>
+              <div class="bc-score-pill live tabular">2 - 2</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#dc2626;">ARS</span><span class="bc-team-name">Arsenal</span></div>
+              <span class="bc-row-cta">DETALHES →</span>
+            </a>
+
+            <a class="bc-row" href="#broadcast">
+              <span class="bc-row-clock tabular">FIM</span>
+              <div class="bc-team home"><span class="bc-team-name">Manchester City</span><span class="crest-badge bc-code-chip" style="--c1:#60a5fa;--ct:#080a0e;">MCI</span></div>
+              <div class="bc-score-pill tabular">1 - 0</div>
+              <div class="bc-team"><span class="crest-badge bc-code-chip" style="--c1:#dc2626;">BAY</span><span class="bc-team-name">Bayern München</span></div>
+              <span class="bc-row-cta">VÍDEO →</span>
+            </a>
+          </section>
+        </div>
+
+        <aside class="bc-aside">
+          <div class="bc-card">
+            <div class="bc-card-head">
+              <h2 class="bc-card-title">Classificação Ao Vivo</h2>
+              <span class="bc-card-meta tabular">15S AUTO</span>
+            </div>
+            <div class="bc-league-tabs">
+              <button class="bc-ltab active" type="button">BRA</button>
+              <button class="bc-ltab" type="button">UCL</button>
+              <button class="bc-ltab" type="button">PRE</button>
+              <button class="bc-ltab" type="button">LAL</button>
+            </div>
+            <div class="bc-sweep"><div class="bc-sweep-bar"></div></div>
+            <table class="bc-table tabular">
+              <thead><tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>PTS</th></tr></thead>
+              <tbody>
+                <tr><td><span class="bc-pos g4">1</span></td><td>Flamengo<span class="bc-delta up">▲1</span></td><td>36</td><td>+31</td><td class="pts">71</td></tr>
+                <tr><td><span class="bc-pos g4">2</span></td><td>Palmeiras<span class="bc-delta dn">▼1</span></td><td>36</td><td>+29</td><td class="pts">69</td></tr>
+                <tr><td><span class="bc-pos g4">3</span></td><td>Botafogo</td><td>36</td><td>+24</td><td class="pts">68</td></tr>
+                <tr><td><span class="bc-pos g4">4</span></td><td>Cruzeiro</td><td>36</td><td>+15</td><td class="pts">61</td></tr>
+                <tr><td><span class="bc-pos">5</span></td><td>São Paulo</td><td>36</td><td>+12</td><td class="pts">59</td></tr>
+                <tr><td><span class="bc-pos">6</span></td><td>Internacional</td><td>36</td><td>+10</td><td class="pts">57</td></tr>
+                <tr><td><span class="bc-pos z4">17</span></td><td>Criciúma</td><td>36</td><td>-14</td><td class="pts">38</td></tr>
+              </tbody>
+            </table>
+            <div class="bc-card-head" style="background:#0c1016;border-top:1px solid var(--line);border-bottom:none;">
+              <span class="bc-card-meta">Big Shoulders + Space Grotesk + JetBrains Mono</span>
+              <span class="bc-card-meta">Ilustrativo</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONCEPT 3: ARCHITECTURAL BRUTALISM — PLACAR SUÍÇO
+       ============================================================ -->
+  <div id="view-swiss" class="concept-view">
+    <header class="sw-header">
+      <div class="sw-wrap sw-header-grid">
+        <a class="sw-brand" href="#swiss">
+          <img src="../../public/icon-192.png" alt="FutStats">
+          <span class="sw-wordmark">FUTSTATS</span>
+        </a>
+        <nav class="sw-nav" aria-label="Navegação Placar Suíço">
+          <button class="sw-nav-btn active">Jogos do Dia</button>
+          <button class="sw-nav-btn">Ao Vivo (3)</button>
+          <button class="sw-nav-btn">Ligas &amp; Copas</button>
+          <button class="sw-nav-btn">Seu Time</button>
+        </nav>
+        <div class="sw-header-right">
+          <button class="sw-day-cell" type="button">ONTEM</button>
+          <button class="sw-day-cell active" type="button">HOJE · 10/12</button>
+          <button class="sw-day-cell" type="button">AMANHÃ</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sw-wrap">
+      <!-- Swiss Monumental Split Poster Hero -->
+      <section class="sw-hero">
+        <div class="sw-hero-left">
+          <div class="sw-hero-top">
+            <span class="sw-live-stamp">● AO VIVO · 67'</span>
+            <span>BRASILEIRÃO SÉRIE A · R36</span>
+          </div>
+          <h1 class="sw-headline">Clássico no Maracanã vira a liderança ao vivo.</h1>
+          <div class="sw-hero-foot tabular">
+            <div>ESTÁDIO<strong>Maracanã, RJ</strong></div>
+            <div>GOLS<strong>Pedro 18' · Estêvão 41' · Arrascaeta 62'</strong></div>
+            <div>TABELA AO VIVO<strong>FLA 1º (71) · PAL 2º (69)</strong></div>
+          </div>
+        </div>
+
+        <div class="sw-hero-right">
+          <div class="sw-poster-split">
+            <div class="sw-club-block home">
+              <span class="sw-club-tag">CASA · 1º</span>
+              <div class="sw-club-title">Flamengo</div>
+            </div>
+            <div class="sw-poster-score tabular">
+              <span>2—1</span>
+              <span class="min">67 MIN</span>
+            </div>
+            <div class="sw-club-block away">
+              <span class="sw-club-tag">FORA · 2º</span>
+              <div class="sw-club-title">Palmeiras</div>
+            </div>
+          </div>
+          <div class="sw-poster-bar tabular">
+            <span>POSSE 54/46 · FINALIZAÇÕES 11/8 · xG 1.84/1.12</span>
+            <a href="#swiss" style="font-weight:700;color:#0e0e0c;text-decoration:underline;">ABRIR FICHA →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Swiss Exposed Grid Main -->
+      <div class="sw-main">
+        <div class="sw-col-left">
+          <div class="sw-sec-head">
+            <h2 class="sw-sec-title"><img src="../../public/flags/br.png" alt="Brasil">Brasileirão Série A</h2>
+            <span class="sw-sec-meta tabular">RODADA 36 · 4 PARTIDAS</span>
+          </div>
+          <div class="sw-list">
+            <a class="sw-row is-live" href="#swiss">
+              <span class="sw-clock tabular">● 67'</span>
+              <div class="sw-team home"><span class="sw-team-name">Flamengo</span><span class="sw-swatch" style="--c1:#d61f26;--c2:#0e0e0c;"></span></div>
+              <div class="sw-score tabular">2 — 1</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#0d7a43;--c2:#fbfaf6;"></span><span class="sw-team-name">Palmeiras</span></div>
+              <span class="sw-link-cell">FICHA</span>
+            </a>
+
+            <a class="sw-row is-live" href="#swiss">
+              <span class="sw-clock tabular">● 54'</span>
+              <div class="sw-team home"><span class="sw-team-name">Botafogo</span><span class="sw-swatch" style="--c1:#0e0e0c;--c2:#fbfaf6;"></span></div>
+              <div class="sw-score tabular">1 — 0</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#d61f26;--c2:#0e0e0c;"></span><span class="sw-team-name">São Paulo</span></div>
+              <span class="sw-link-cell">FICHA</span>
+            </a>
+
+            <a class="sw-row" href="#swiss">
+              <span class="sw-clock tabular">21:30</span>
+              <div class="sw-team home"><span class="sw-team-name">Corinthians</span><span class="sw-swatch" style="--c1:#0e0e0c;--c2:#0e0e0c;"></span></div>
+              <div class="sw-score tabular">VS</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#52525b;--c2:#0e0e0c;"></span><span class="sw-team-name">Atlético-MG</span></div>
+              <span class="sw-link-cell">PRÉVIA</span>
+            </a>
+
+            <a class="sw-row" href="#swiss">
+              <span class="sw-clock tabular">ENC</span>
+              <div class="sw-team home"><span class="sw-team-name">Cruzeiro</span><span class="sw-swatch" style="--c1:#1d4ed8;--c2:#1d4ed8;"></span></div>
+              <div class="sw-score tabular">3 — 1</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#dc2626;--c2:#dc2626;"></span><span class="sw-team-name">Internacional</span></div>
+              <span class="sw-link-cell">GOLS</span>
+            </a>
+          </div>
+
+          <div class="sw-sec-head">
+            <h2 class="sw-sec-title"><img src="../../public/flags/eu.png" alt="UEFA">UEFA Champions League</h2>
+            <span class="sw-sec-meta tabular">FASE DE LIGA · RODADA 6</span>
+          </div>
+          <div class="sw-list">
+            <a class="sw-row is-live" href="#swiss">
+              <span class="sw-clock tabular">● 81'</span>
+              <div class="sw-team home"><span class="sw-team-name">Real Madrid</span><span class="sw-swatch" style="--c1:#eab308;--c2:#0e0e0c;"></span></div>
+              <div class="sw-score tabular">2 — 2</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#dc2626;--c2:#fbfaf6;"></span><span class="sw-team-name">Arsenal</span></div>
+              <span class="sw-link-cell">FICHA</span>
+            </a>
+
+            <a class="sw-row" href="#swiss">
+              <span class="sw-clock tabular">ENC</span>
+              <div class="sw-team home"><span class="sw-team-name">Manchester City</span><span class="sw-swatch" style="--c1:#38bdf8;--c2:#0e0e0c;"></span></div>
+              <div class="sw-score tabular">1 — 0</div>
+              <div class="sw-team"><span class="sw-swatch" style="--c1:#dc2626;--c2:#dc2626;"></span><span class="sw-team-name">Bayern München</span></div>
+              <span class="sw-link-cell">GOLS</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="sw-col-right">
+          <div class="sw-sec-head">
+            <h2 class="sw-sec-title">Classificação</h2>
+            <span class="sw-sec-meta tabular">‹ 1 / 5 ›</span>
+          </div>
+          <div class="sw-table-wrap">
+            <table class="sw-table tabular">
+              <thead><tr><th>#</th><th>Clube</th><th>J</th><th>SG</th><th>PTS</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sw-pos-sq g4">1</span></td><td>Flamengo<span class="sw-delta-up">▲1</span></td><td>36</td><td>+31</td><td><strong>71</strong></td></tr>
+                <tr><td><span class="sw-pos-sq g4">2</span></td><td>Palmeiras<span class="sw-delta-dn">▼1</span></td><td>36</td><td>+29</td><td><strong>69</strong></td></tr>
+                <tr><td><span class="sw-pos-sq g4">3</span></td><td>Botafogo</td><td>36</td><td>+24</td><td><strong>68</strong></td></tr>
+                <tr><td><span class="sw-pos-sq g4">4</span></td><td>Cruzeiro</td><td>36</td><td>+15</td><td><strong>61</strong></td></tr>
+                <tr><td><span class="sw-pos-sq">5</span></td><td>São Paulo</td><td>36</td><td>+12</td><td><strong>59</strong></td></tr>
+                <tr><td><span class="sw-pos-sq">6</span></td><td>Internacional</td><td>36</td><td>+10</td><td><strong>57</strong></td></tr>
+                <tr><td><span class="sw-pos-sq z4">17</span></td><td>Criciúma</td><td>36</td><td>-14</td><td><strong>38</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sw-proto-note">
+            <span>Syne + DM Sans + Space Mono</span>
+            <span>Dados ilustrativos</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-set-theme]');
+      const params = new URLSearchParams(location.search);
+
+      function setTheme(name) {
+        if (!['editorial', 'broadcast', 'swiss'].includes(name)) name = 'editorial';
+        root.setAttribute('data-theme', name);
+        buttons.forEach(b => {
+          const on = b.dataset.setTheme === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      const rawTheme = params.get('theme') || '';
+      if (params.get('clean') === '1' || rawTheme.endsWith('-clean')) document.body.classList.add('is-clean');
+      if (rawTheme) setTheme(rawTheme.replace(/-clean$/, ''));
+
+      buttons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.setTheme)));
+
+      // Interactive day & filter pills within each prototype
+      document.querySelectorAll('.ed-day-btn, .ed-pill, .bc-seg-btn, .bc-ltab, .sw-day-cell').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.parentElement;
+          group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -46,9 +46,9 @@ Os apps grandes (Sofascore, FlashScore, ge) são a referência de completude, n�
 
 ## Brand Commitments
 
-- **Nome e marca:** FutStats, com o logo oficial e a imagem de fundo do projeto (mantidos no redesign "Courtside").
+- **Nome e marca:** FutStats, com o logo oficial (`public/icon-192.png`) no sistema visual **Broadcast Precision** (o papel de parede antigo `fundo.jpeg` foi aposentado em favor de uma superfície escura de carbono fosco).
 - **Idioma:** português do Brasil.
-- **Cores dos clubes:** são parte da identidade e devem ser preservadas.
+- **Cores dos clubes:** são parte da identidade e aparecem em degradês atmosféricos sutis sobre carbono fosco nos destaques, linhas de partida e tabelas de classificação.
 
 ## Evidence on Hand
 
