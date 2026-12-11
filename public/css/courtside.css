@@ -771,7 +771,7 @@ tr.club-bar .move-cell > * {
 .sidebar-leader-hero[style*="--c1"] .sidebar-leader-avatar-wrap img { border: 2px solid rgba(242, 245, 250, 0.35); border-radius: 50%; }
 .sidebar-leader-hero[style*="--c1"] .sidebar-leader-name { font-family: var(--font-display); font-size: 24px; text-transform: uppercase; color: var(--chalk); }
 .sidebar-leader-hero[style*="--c1"] .sidebar-leader-team { color: var(--chalk-dim); }
-.sidebar-leader-hero[style*="--c1"] .sidebar-stat-pill { background: #080a0e; color: var(--chalk); border-color: var(--pitch-border); }
+.sidebar-leader-hero[style*="--c1"] .sidebar-stat-pill { background: transparent; color: var(--chalk); border: 0; }
 .sidebar-leader-hero[style*="--c1"] .sidebar-stat-pill strong { font-family: var(--font-display); color: var(--signal); }
 
 .sidebar-rank-row[style*="--c1"],
@@ -1148,11 +1148,17 @@ a.fixture-row.club-row > div > div:first-child { font-weight: 600; text-transfor
 }
 .btn-fixture-highlights-pill:hover { background: #ef4444; color: #fff; }
 .btn-fixture-highlights-pill.is-icon {
-  min-width: 40px;
-  min-height: 34px;
-  padding: 0 8px;
+  width: 26px;
+  height: 18px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 5px;
+}
+.btn-fixture-highlights-pill.is-icon svg {
+  width: 10px;
+  height: 10px;
 }
 
 .has-row-link { position: relative; cursor: pointer; }
@@ -1183,8 +1189,9 @@ a.fixture-row.club-row > div > div:first-child { font-weight: 600; text-transfor
       color-mix(in srgb, var(--c1, #1d2a45) 18%, #10141b) 100%
     );
   }
-  .btn-fixture-highlights-pill.is-icon { min-width: 44px; min-height: 40px; }
-  .btn-goal-video { min-width: 36px !important; min-height: 36px !important; width: 36px !important; height: 36px !important; }
+  .btn-fixture-highlights-pill.is-icon { width: 26px; height: 18px; min-width: 0; min-height: 0; }
+  .btn-fixture-highlights-pill.is-icon::after { content: ''; position: absolute; inset: -10px -8px; }
+  .btn-goal-video { width: 20px; height: 20px; min-width: 0; min-height: 0; }
   .day-standings-btn, .league-round-nav { min-width: 44px; min-height: 44px; }
 
   .fixture-row.match-colors,
