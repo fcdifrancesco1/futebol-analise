@@ -841,6 +841,45 @@ a.fixture-row.club-row > div > div:first-child { font-weight: 600; text-transfor
 }
 
 /* Elenco */
+.squad-comp-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--pitch-card);
+  border: 1px solid var(--pitch-border);
+  border-radius: var(--radius-sm);
+}
+.squad-comp-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+  white-space: nowrap;
+}
+.squad-comp-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.squad-comp-filters .table-filter-btn {
+  min-height: 36px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .squad-comp-bar { padding: 8px 10px; gap: 8px; }
+  .squad-comp-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
+  .squad-comp-filters::-webkit-scrollbar { display: none; }
+}
 .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 26px; }
 .pcard { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--pitch-card); border: 1px solid var(--pitch-border); color: var(--chalk); text-decoration: none; transition: transform .15s, border-color .15s; }
 .pcard:hover { transform: translateY(-2px); border-color: var(--line-strong); }

@@ -337,9 +337,9 @@ async function renderSquad(teamId, leagueId, season) {
   const content = document.getElementById("squad-content");
 
   try {
-    const [response, seasonStats] = await Promise.all([
+    const [response, allEntries] = await Promise.all([
       apiGet("players/squads", { team: teamId }, 60),
-      squadSeasonStats(teamId, leagueId, season).catch(() => new Map())
+      squadSeasonEntries(teamId, season).catch(() => [])
     ]);
     const squad = response?.[0];
     if (!squad) {
@@ -356,23 +356,46 @@ async function renderSquad(teamId, leagueId, season) {
       byPos[key].push(p);
     });
     const colors = teamColorVars(teamId);
-    // Cartão do elenco no estilo do nba-stats: foto sobre as cores do time, número da camisa,
-    // faixa com o nome e três números da temporada (goleiro: jogos, gols sofridos e defesas).
-    const card = p => {
-      const s = seasonStats.get(p.id);
-      const mini = p.position === "Goalkeeper"
-        ? [[s?.games?.appearences, "Jogos"], [s?.goals?.conceded, "Sofr."], [s?.goals?.saves, "Def."]]
-        : [[s?.games?.appearences, "Jogos"], [s?.goals?.total, "Gols"], [s?.goals?.assists, "Assist."]];
-      return `
-        <a class="pcard" style="${colors}" href="#/jogador/${p.id}/${teamId}/${leagueId}/${season}" title="Ver estatísticas de ${escapeHtml(p.name)}">
-          <div class="ph">${p.number != null ? `<span class="jersey">${p.number}</span>` : ""}<img src="${p.photo}" alt="" loading="lazy" data-image-fallback="player"></div>
-          <div class="pc-bar"><span>${escapeHtml(p.name)}</span></div>
-          <div class="body">
-            <div class="meta">${escapeHtml(roles[p.position] || p.position || "")}${p.age ? ` · ${p.age} anos` : ""}</div>
-            <div class="mini">${mini.map(([v, label]) => `<div><b>${v ?? "-"}</b><span>${label}</span></div>`).join("")}</div>
-          </div>
-        </a>`;
+    const competitions = squadCompetitionOptions(allEntries, teamId, leagueId, typeof LEAGUES !== "undefined" ? LEAGUES : []);
+    let selectedComp = "all";
+
+    const renderRosterMarkup = (compFilter) => {
+      const seasonStats = aggregateSquadStats(allEntries, teamId, compFilter);
+      const targetLeagueId = compFilter === "all" ? leagueId : Number(compFilter);
+      const card = p => {
+        const s = seasonStats.get(p.id);
+        const mini = p.position === "Goalkeeper"
+          ? [[s?.games?.appearences, "Jogos"], [s?.goals?.conceded, "Sofr."], [s?.goals?.saves, "Def."]]
+          : [[s?.games?.appearences, "Jogos"], [s?.goals?.total, "Gols"], [s?.goals?.assists, "Assist."]];
+        return `
+          <a class="pcard" style="${colors}" href="#/jogador/${p.id}/${teamId}/${targetLeagueId}/${season}" title="Ver estatísticas de ${escapeHtml(p.name)}">
+            <div class="ph">${p.number != null ? `<span class="jersey">${p.number}</span>` : ""}<img src="${p.photo}" alt="" loading="lazy" data-image-fallback="player"></div>
+            <div class="pc-bar"><span>${escapeHtml(p.name)}</span></div>
+            <div class="body">
+              <div class="meta">${escapeHtml(roles[p.position] || p.position || "")}${p.age ? ` · ${p.age} anos` : ""}</div>
+              <div class="mini">${mini.map(([v, label]) => `<div><b>${v ?? "-"}</b><span>${label}</span></div>`).join("")}</div>
+            </div>
+          </a>`;
+      };
+
+      return Object.entries(groups).map(([key, label]) => {
+        const players = byPos[key];
+        if (!players || !players.length) return "";
+        return `
+          <h2 class="section-title">${label}</h2>
+          <div class="roster-grid">${players.map(card).join("")}</div>`;
+      }).join("");
     };
+
+    const filterBarHtml = `
+      <div class="squad-comp-bar">
+        <span class="squad-comp-label">Competição (${escapeHtml(String(season))})</span>
+        <div class="squad-comp-filters" id="squad-comp-filters" role="group" aria-label="Filtrar elenco por competição">
+          <button type="button" class="table-filter-btn active" data-squad-comp="all">Todas</button>
+          ${competitions.map(c => `<button type="button" class="table-filter-btn" data-squad-comp="${c.id}">${escapeHtml(c.name)}</button>`).join("")}
+        </div>
+      </div>
+    `;
 
     content.innerHTML = `
       ${breadcrumbs([{ label: "Ligas", href: "#/ligas" }, { label: squad.team.name, href: `#/time/${teamId}/${leagueId}/${season}` }, { label: "Elenco", href: "" }])}
@@ -388,17 +411,102 @@ async function renderSquad(teamId, leagueId, season) {
         { label: "Elenco", href: `#/time/${teamId}/${leagueId}/${season}/elenco`, active: true },
         { label: "Lesões", href: `#/time/${teamId}/${leagueId}/${season}/lesoes` },
       ])}
-      ${Object.entries(groups).map(([key, label]) => {
-        const players = byPos[key];
-        if (!players || !players.length) return "";
-        return `
-          <h2 class="section-title">${label}</h2>
-          <div class="roster-grid">${players.map(card).join("")}</div>`;
-      }).join("")}
+      ${filterBarHtml}
+      <div id="squad-roster-container">${renderRosterMarkup(selectedComp)}</div>
     `;
+
+    const filtersEl = document.getElementById("squad-comp-filters");
+    const rosterContainer = document.getElementById("squad-roster-container");
+    filtersEl?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-squad-comp]");
+      if (!btn) return;
+      selectedComp = btn.dataset.squadComp;
+      filtersEl.querySelectorAll("[data-squad-comp]").forEach(b => b.classList.toggle("active", b === btn));
+      if (rosterContainer) rosterContainer.innerHTML = renderRosterMarkup(selectedComp);
+    });
   } catch (err) {
     content.innerHTML = errorBox(err.message);
   }
+}
+
+// Busca todos os jogadores do time na temporada (todas as competições numa única consulta paginada).
+async function squadSeasonEntries(teamId, season) {
+  const entries = [];
+  for (let page = 1; page <= 3; page++) {
+    const list = await apiGet("players", { team: teamId, season, page }, 30);
+    if (!Array.isArray(list)) break;
+    entries.push(...list);
+    if (list.length < 20) break;
+  }
+  return entries;
+}
+
+function squadCompetitionOptions(entries, teamId, currentLeagueId, knownLeagues = []) {
+  const byId = new Map();
+  const knownById = new Map((knownLeagues || []).map(l => [Number(l.id), l.name]));
+  const tid = Number(teamId);
+  (entries || []).forEach(entry => {
+    const teamStats = (entry?.statistics || []).filter(st => !st?.team?.id || Number(st.team.id) === tid);
+    teamStats.forEach(st => {
+      const lid = Number(st?.league?.id);
+      if (!lid) return;
+      const apps = Number(st?.games?.appearences) || 0;
+      const existing = byId.get(lid);
+      if (existing) {
+        existing.apps += apps;
+      } else {
+        byId.set(lid, {
+          id: lid,
+          name: knownById.get(lid) || st.league?.name || `Liga ${lid}`,
+          apps
+        });
+      }
+    });
+  });
+  return Array.from(byId.values()).sort((a, b) => {
+    if (a.id === Number(currentLeagueId)) return -1;
+    if (b.id === Number(currentLeagueId)) return 1;
+    return b.apps - a.apps || a.name.localeCompare(b.name, "pt-BR");
+  });
+}
+
+function aggregateSquadStats(entries, teamId, competitionFilter = "all") {
+  const stats = new Map();
+  const tid = Number(teamId);
+  const filterId = competitionFilter === "all" ? null : Number(competitionFilter);
+  const sumField = (list, getter) => {
+    let total = 0;
+    let hasValue = false;
+    list.forEach(st => {
+      const v = getter(st);
+      if (v != null && Number.isFinite(Number(v))) {
+        total += Number(v);
+        hasValue = true;
+      }
+    });
+    return hasValue ? total : null;
+  };
+
+  (entries || []).forEach(entry => {
+    const pid = entry?.player?.id;
+    if (!pid) return;
+    const allStats = entry?.statistics || [];
+    const teamStats = allStats.filter(st => !st?.team?.id || Number(st.team.id) === tid);
+    const scoped = filterId != null
+      ? teamStats.filter(st => Number(st?.league?.id) === filterId)
+      : teamStats;
+    if (!scoped.length) return;
+    stats.set(pid, {
+      games: { appearences: sumField(scoped, st => st?.games?.appearences) },
+      goals: {
+        total: sumField(scoped, st => st?.goals?.total),
+        assists: sumField(scoped, st => st?.goals?.assists),
+        conceded: sumField(scoped, st => st?.goals?.conceded),
+        saves: sumField(scoped, st => st?.goals?.saves)
+      }
+    });
+  });
+  return stats;
 }
 
 // Números da temporada de cada jogador do time na competição (Map id -> statistics).

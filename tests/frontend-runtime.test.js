@@ -618,6 +618,48 @@ test('squad season stats read the next player page only while pages come full', 
   assert.equal(pages.length, 1, 'página incompleta encerra a busca');
 });
 
+test('squad competition filter aggregates all team competitions by default and filters individually', () => {
+  const src = fs.readFileSync('public/js/teams.js', 'utf8');
+  const start = src.indexOf('function squadCompetitionOptions');
+  const end = src.indexOf('async function squadSeasonStats');
+  const ctx = vm.createContext({ Map, Array, Number, String });
+  vm.runInContext(src.slice(start, end) + '\nthis.options = squadCompetitionOptions; this.agg = aggregateSquadStats;', ctx);
+
+  const entries = [
+    {
+      player: { id: 10 },
+      statistics: [
+        { team: { id: 133 }, league: { id: 71, name: 'Serie A' }, games: { appearences: 20 }, goals: { total: 5, assists: 3, conceded: null, saves: null } },
+        { team: { id: 133 }, league: { id: 73, name: 'Copa do Brasil' }, games: { appearences: 4 }, goals: { total: 2, assists: 1, conceded: null, saves: null } },
+        { team: { id: 999 }, league: { id: 71, name: 'Serie A' }, games: { appearences: 10 }, goals: { total: 8, assists: 0 } }
+      ]
+    },
+    {
+      player: { id: 1 },
+      statistics: [
+        { team: { id: 133 }, league: { id: 71, name: 'Serie A' }, games: { appearences: 30 }, goals: { total: 0, assists: 0, conceded: 32, saves: 90 } },
+        { team: { id: 133 }, league: { id: 11, name: 'CONMEBOL Sudamericana' }, games: { appearences: 6 }, goals: { total: 0, assists: 0, conceded: 5, saves: 17 } }
+      ]
+    }
+  ];
+
+  const opts = ctx.options(entries, 133, 71, [{ id: 71, name: 'Brasileirão Série A' }, { id: 73, name: 'Copa do Brasil' }]);
+  assert.deepEqual(Array.from(opts, c => `${c.id}:${c.name}`), ['71:Brasileirão Série A', '11:CONMEBOL Sudamericana', '73:Copa do Brasil']);
+
+  const allStats = ctx.agg(entries, 133, 'all');
+  assert.equal(allStats.get(10).games.appearences, 24);
+  assert.equal(allStats.get(10).goals.total, 7);
+  assert.equal(allStats.get(10).goals.assists, 4);
+  assert.equal(allStats.get(1).games.appearences, 36);
+  assert.equal(allStats.get(1).goals.conceded, 37);
+  assert.equal(allStats.get(1).goals.saves, 107);
+
+  const cupOnly = ctx.agg(entries, 133, '73');
+  assert.equal(cupOnly.get(10).games.appearences, 4);
+  assert.equal(cupOnly.get(10).goals.total, 2);
+  assert.equal(cupOnly.has(1), false);
+});
+
 test('player honors count only titles won and list the major competitions first', () => {
   const src = fs.readFileSync('public/js/players.js', 'utf8');
   const ctx = vm.createContext({ Map });
